@@ -4,22 +4,6 @@ A free, open-source iOS client for [Mastodon](https://joinmastodon.org/), [Glitc
 
 Feditext is based on the [Metatext](https://github.com/metabolist/metatext) project, which has concluded and is no longer maintained. Feditext is updated with Mastodon 4 features and better support for non-Mastodon instances.
 
-## Testers Wanted
-
-If you are interested in joining the TestFlight group, please DM our official Fedi account [@Feditext@mastodon.social](https://mastodon.social/@Feditext), and follow it for announcements and release notes.
-
-## Contributing Bug Reports
-
-GitHub is used for bug tracking.
-Search [existing issues](https://github.com/feditext/feditext/issues) and create a new one if the issue is not yet tracked.
-Upstream issues can be referenced in the [archived project](https://github.com/metabolist/metatext/issues).
-
-## Contributing Translations
-
-Existing translations for Metatext are in a [CrowdIn](https://crowdin.com/project/metatext) project.
-Translation contributions will be welcome again after some more
-project infrastructure is in place for Feditext.
-
 ## Contributing Code
 
 See the [contribution guidelines](CONTRIBUTING.md).
@@ -28,7 +12,7 @@ See the [contribution guidelines](CONTRIBUTING.md).
 
 To build Feditext:
 
-- Clone the repository (`git clone https://github.com/feditext/feditext.git`)
+- Clone the repository
 - Run `git update-index --skip-worktree Identity.xcconfig` to ignore changes to the ID file so you don't commit them
 - Change the development team ID and bundle ID base in [`Identity.xcconfig`](Identity.xcconfig) to your own
 
@@ -37,8 +21,6 @@ All dependencies are managed using [Swift Package Manager](https://swift.org/pac
 ### Push Notifications
 
 Push notifications will not work in development builds of Feditext unless you host your own instance of [feditext-apns](https://github.com/feditext/feditext-apns) and change the `pushSubscriptionEndpointURL` constants in [`IdentityService.swift`](ServiceLayer/Sources/ServiceLayer/Services/IdentityService.swift) to its URL.
-
-There is an issue to track this: feditext/feditext#15.
 
 ## Architecture
 
@@ -63,12 +45,10 @@ Feditext uses the following third-party artwork:
 - Feditext "ft" logos by Robert George [@rrgeorge](https://raphus.social/@rrgeorge) ([CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/))
 - ActivityPub logo by mray from [activitypub.rocks](https://activitypub.rocks/) ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/))
 
-Feditext is maintained by:
+This project builds on the work of:
 
-- [@vyr](https://princess.industries/@vyr)
-- [@bdube](https://gotgoat.com/@bdube)
-
-And of course, we wouldn't be here without [Metabolist](https://metabolist.org/)'s incredible work on the original Metatext project.
+- [Metabolist](https://metabolist.org/), creator of the original Metatext project
+- [@vyr](https://princess.industries/@vyr) and [@bdube](https://gotgoat.com/@bdube), maintainers of the upstream Feditext project
 
 ## Cryptography Notice
 
