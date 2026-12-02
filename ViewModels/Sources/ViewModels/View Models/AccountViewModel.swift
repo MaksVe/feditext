@@ -70,6 +70,13 @@ extension AccountViewModel {
 
   public var emojis: [Emoji] { accountService.account.emojis }
 
+  /// Instance favicon, if the server provides one and the user wants to see it.
+  public var faviconURL: URL? {
+    guard identityContext.appPreferences.showInstanceFavicons else { return nil }
+
+    return accountService.account.pleroma?.favicon?.url
+  }
+
   public var followingCount: Int { accountService.account.followingCount }
 
   public var followersCount: Int { accountService.account.followersCount }

@@ -146,6 +146,11 @@ extension AppPreferences {
     set { self[.animateCustomEmojis] = newValue }
   }
 
+  public var showInstanceFavicons: Bool {
+    get { self[.showInstanceFavicons] ?? true }
+    set { self[.showInstanceFavicons] = newValue }
+  }
+
   public var autoplayGIFs: Autoplay {
     get {
       if let rawValue = self[.autoplayGIFs] as String?,
@@ -309,6 +314,7 @@ extension AppPreferences {
     case keyboardType
     case animateHeaders
     case animateCustomEmojis
+    case showInstanceFavicons
     case autoplayGIFs
     case autoplayVideos
     case homeTimelineBehavior

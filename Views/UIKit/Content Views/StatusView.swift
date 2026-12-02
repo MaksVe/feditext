@@ -16,6 +16,7 @@ final class StatusView: UIView {
   let rebloggerButton = UIButton()
   let displayNameLabel = AnimatedAttachmentLabel()
   let accountLabel = UILabel()
+  let faviconImageView = FaviconImageView(textStyle: .subheadline)
   let nameButton = UIButton()
   let timeLabel = UILabel()
   let editedImageView = UIImageView()
@@ -45,6 +46,7 @@ final class StatusView: UIView {
   private let avatarContainerView = UIView()
   private let nameAccountContainerStackView = UIStackView()
   private let nameAccountTimeStackView = UIStackView()
+  private let accountFaviconStackView = UIStackView()
   private let contextParentTimeApplicationStackView = UIStackView()
   private let timeEditedTimeDividerLabel = UILabel()
   private let editedTimeVisibilityDividerLabel = UILabel()
@@ -265,7 +267,12 @@ extension StatusView {
     accountLabel.adjustsFontForContentSizeCategory = true
     accountLabel.textColor = .secondaryLabel
     accountLabel.setContentHuggingPriority(.required, for: .vertical)
-    nameAccountTimeStackView.addArrangedSubview(accountLabel)
+    // Keeps the favicon next to the handle in both the horizontal and the context parent's vertical layout.
+    accountFaviconStackView.alignment = .center
+    accountFaviconStackView.spacing = .compactSpacing
+    accountFaviconStackView.addArrangedSubview(accountLabel)
+    accountFaviconStackView.addArrangedSubview(faviconImageView)
+    nameAccountTimeStackView.addArrangedSubview(accountFaviconStackView)
 
     editedImageView.image = UIImage(systemName: "pencil.line")
     editedImageView.preferredSymbolConfiguration = .init(textStyle: .subheadline)
@@ -722,6 +729,7 @@ extension StatusView {
     mutableDisplayName.resizeAttachments(toLineHeight: displayNameLabel.font.lineHeight)
     displayNameLabel.attributedText = mutableDisplayName
     accountLabel.text = viewModel.accountName
+    faviconImageView.setFavicon(viewModel.accountViewModel.faviconURL)
 
     let nameButtonAccessibilityAttributedLabel = NSMutableAttributedString(attributedString: mutableDisplayName)
 

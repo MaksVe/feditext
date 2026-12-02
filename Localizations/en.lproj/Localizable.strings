@@ -325,6 +325,7 @@
 "preferences.media.avatars.shape.rounded-square" = "Rounded square";
 "preferences.media.avatars.shape.circle" = "Circle";
 "preferences.media.custom-emojis.animate" = "Animate custom emoji";
+"preferences.media.instance-favicons.show" = "Show instance icons next to names";
 "preferences.media.headers.animate" = "Animate profile headers";
 "preferences.media.autoplay" = "Autoplay";
 "preferences.media.autoplay.gifs" = "Autoplay GIFs";

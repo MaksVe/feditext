@@ -9,6 +9,7 @@ final class AccountView: UIView {
   let avatarImageView = SDAnimatedImageView()
   let displayNameLabel = AnimatedAttachmentLabel()
   let accountLabel = UILabel()
+  let faviconImageView = FaviconImageView(textStyle: .subheadline)
 
   let accountTypeStack = UIStackView()
   let accountTypeBotImageView = UIImageView()
@@ -220,7 +221,11 @@ extension AccountView {
     verticalStackView.axis = .vertical
     verticalStackView.spacing = .compactSpacing
     verticalStackView.addArrangedSubview(displayNameLabel)
-    verticalStackView.addArrangedSubview(accountLabel)
+    let accountFaviconStackView = UIStackView(arrangedSubviews: [accountLabel, faviconImageView])
+
+    accountFaviconStackView.alignment = .center
+    accountFaviconStackView.spacing = .compactSpacing
+    verticalStackView.addArrangedSubview(accountFaviconStackView)
     verticalStackView.addArrangedSubview(movedAccountStack)
     verticalStackView.addArrangedSubview(verifiedStack)
     verticalStackView.addArrangedSubview(accountTypeStack)
@@ -469,6 +474,7 @@ extension AccountView {
     displayNameLabel.isHidden = viewModel.displayName.isEmpty
 
     accountLabel.text = viewModel.accountName
+    faviconImageView.setFavicon(viewModel.faviconURL)
 
     if let movedAccountName = viewModel.movedAccountName {
       movedAccountLabel.text = movedAccountName

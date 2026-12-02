@@ -24,6 +24,7 @@ final class AccountHeaderView: UIView {
   let familiarFollowersButton = UIButton()
   let accountStackView = UIStackView()
   let accountLabel = CopyableLabel()
+  let faviconImageView = FaviconImageView(textStyle: .subheadline)
   let lockedImageView = UIImageView()
   let followsYouLabel = CapsuleLabel()
   let mutedLabel = CapsuleLabel()
@@ -142,6 +143,7 @@ final class AccountHeaderView: UIView {
         }
 
         accountLabel.text = accountViewModel.accountName
+        faviconImageView.setFavicon(accountViewModel.faviconURL)
 
         if let movedAccountName = accountViewModel.movedAccountName {
           var movedButtonConfiguration = UIButton.Configuration.gray()
@@ -491,6 +493,8 @@ extension AccountHeaderView {
     accountLabel.textColor = .secondaryLabel
     accountLabel.setContentHuggingPriority(.required, for: .horizontal)
     accountLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+    accountStackView.addArrangedSubview(faviconImageView)
 
     accountStackView.addArrangedSubview(lockedImageView)
     lockedImageView.image = UIImage(

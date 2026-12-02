@@ -137,6 +137,10 @@ struct AppPreferencesSection: View {
           isOn: $identityContext.appPreferences.animateCustomEmojis
         )
         Toggle(
+          "preferences.media.instance-favicons.show",
+          isOn: $identityContext.appPreferences.showInstanceFavicons
+        )
+        Toggle(
           "preferences.media.headers.animate",
           isOn: $identityContext.appPreferences.animateHeaders
         )

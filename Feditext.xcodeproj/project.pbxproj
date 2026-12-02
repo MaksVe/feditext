@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		14FC7D32292A556E00567DBC /* UIFont+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14FC7D31292A556E00567DBC /* UIFont+Extensions.swift */; };
 		75F7B3CC291F51D300FDE7C7 /* SwipeableNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75F7B3CB291F51D300FDE7C7 /* SwipeableNavigationController.swift */; };
+		8821F90C30C09DE10030363E /* FaviconImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8821F90B30C09DE10030363E /* FaviconImageView.swift */; };
 		94059CDA2BC98E3B00BF9319 /* AttributedString+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94059CD92BC98E3B00BF9319 /* AttributedString+Extensions.swift */; };
 		94059CDC2BC996D700BF9319 /* HTMLFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94059CDB2BC996D700BF9319 /* HTMLFormatTests.swift */; };
 		941F79CC2A243418007FCC65 /* MultiNotificationContentConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941F79CB2A243418007FCC65 /* MultiNotificationContentConfiguration.swift */; };
@@ -368,6 +369,7 @@
 		68B039892934360A003570DD /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/Localizable.strings; sourceTree = "<group>"; };
 		68B0398A2934360A003570DD /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = uk; path = uk.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		75F7B3CB291F51D300FDE7C7 /* SwipeableNavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeableNavigationController.swift; sourceTree = "<group>"; };
+		8821F90B30C09DE10030363E /* FaviconImageView.swift */ = {isa = PBXFileReference; path = FaviconImageView.swift; sourceTree = "<group>"; };
 		94059CD92BC98E3B00BF9319 /* AttributedString+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AttributedString+Extensions.swift"; sourceTree = "<group>"; };
 		94059CDB2BC996D700BF9319 /* HTMLFormatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLFormatTests.swift; sourceTree = "<group>"; };
 		941F79CB2A243418007FCC65 /* MultiNotificationContentConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiNotificationContentConfiguration.swift; sourceTree = "<group>"; };
@@ -807,6 +809,7 @@
 				D021A66E25C3E1E4008A0C0D /* Table View Cells */,
 				D01F41D624F880C400D55A2D /* TouchFallthroughTextView.swift */,
 				D0E1F582251F13EC00D45315 /* WebfingerIndicatorView.swift */,
+				8821F90B30C09DE10030363E /* FaviconImageView.swift */,
 			);
 			path = UIKit;
 			sourceTree = "<group>";
@@ -1623,6 +1626,7 @@
 				D05A0A77263644B600F9BCE1 /* ReactionsCollectionView.swift in Sources */,
 				D0030982250C6C8500EACB32 /* URL+Extensions.swift in Sources */,
 				D0BE97A325CF44310057E161 /* CGRect+Extensions.swift in Sources */,
+				8821F90C30C09DE10030363E /* FaviconImageView.swift in Sources */,
 				D00CB2ED2533ACC00080096B /* StatusView.swift in Sources */,
 				D0BE980425D229D50057E161 /* SeparatorConfiguredTableViewCell.swift in Sources */,
 				94B22F342A2A6787008C3044 /* FamiliarFollowersLabel.swift in Sources */,

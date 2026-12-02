@@ -36,6 +36,8 @@ public final class Account: Codable, Identifiable {
   @DecodableDefault.False public private(set) var discoverable: Bool
   public var moved: Account?
   public var source: Source?
+  /// Pleroma API extensions.
+  public let pleroma: PleromaExtensions?
 
   public init(
     id: Id,
@@ -58,7 +60,8 @@ public final class Account: Codable, Identifiable {
     bot: Bool,
     group: Bool,
     discoverable: Bool,
-    moved: Account?
+    moved: Account?,
+    pleroma: PleromaExtensions? = nil
   ) {
     self.id = id
     self.username = username
@@ -75,6 +78,8 @@ public final class Account: Codable, Identifiable {
     self.avatarStatic = avatarStatic
     self.header = header
     self.headerStatic = headerStatic
+    // Must precede the property-wrapped assignments below, which access `self`.
+    self.pleroma = pleroma
     self.fields = fields
     self.emojis = emojis
     self.bot = bot
@@ -101,6 +106,16 @@ extension Account {
     public let language: String?
     public let followRequestsCount: Int?
   }
+
+  /// - See: https://docs.pleroma.social/backend/development/API/differences_in_mastoapi_responses/#accounts
+  public struct PleromaExtensions: Codable, Hashable {
+    /// Favicon of the account's instance, passed through the media proxy if enabled.
+    public let favicon: UnicodeURL?
+
+    public init(favicon: UnicodeURL?) {
+      self.favicon = favicon
+    }
+  }
 }
 
 extension Account: Hashable {
@@ -112,7 +127,7 @@ extension Account: Hashable {
       && lhs.avatar == rhs.avatar && lhs.avatarStatic == rhs.avatarStatic && lhs.header == rhs.header
       && lhs.headerStatic == rhs.headerStatic && lhs.fields == rhs.fields && lhs.emojis == rhs.emojis
       && lhs._bot == rhs._bot && lhs._group == rhs._group && lhs._discoverable == rhs._discoverable
-      && lhs.moved == rhs.moved
+      && lhs.moved == rhs.moved && lhs.pleroma == rhs.pleroma
   }
 
   public func hash(into hasher: inout Hasher) {

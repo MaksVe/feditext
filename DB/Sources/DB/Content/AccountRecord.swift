@@ -26,6 +26,7 @@ struct AccountRecord: ContentDatabaseRecord, Hashable {
   let group: Bool
   let discoverable: Bool
   let movedId: Account.Id?
+  let favicon: UnicodeURL?
 }
 
 extension AccountRecord {
@@ -51,6 +52,7 @@ extension AccountRecord {
     static let group = Column(CodingKeys.group)
     static let discoverable = Column(CodingKeys.discoverable)
     static let movedId = Column(CodingKeys.movedId)
+    static let favicon = Column(CodingKeys.favicon)
   }
 }
 
@@ -103,5 +105,6 @@ extension AccountRecord {
     group = account.group
     discoverable = account.discoverable
     movedId = account.moved?.id
+    favicon = account.pleroma?.favicon
   }
 }

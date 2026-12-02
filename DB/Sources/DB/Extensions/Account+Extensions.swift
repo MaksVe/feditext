@@ -47,7 +47,8 @@ extension Account {
       bot: record.bot,
       group: record.group,
       discoverable: record.discoverable,
-      moved: moved
+      moved: moved,
+      pleroma: record.favicon.map { .init(favicon: $0) }
     )
   }
 }
