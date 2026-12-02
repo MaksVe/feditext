@@ -122,7 +122,6 @@ extension NotificationView {
     iconImageView.contentMode = .scaleAspectFit
     iconImageView.setContentHuggingPriority(.required, for: .horizontal)
 
-    avatarImageView.layer.cornerRadius = .avatarDimension / 2
     avatarImageView.clipsToBounds = true
 
     let avatarHeightConstraint = avatarImageView.heightAnchor.constraint(equalToConstant: .avatarDimension)
@@ -183,6 +182,7 @@ extension NotificationView {
     let viewModel = notificationConfiguration.viewModel
 
     avatarImageView.sd_setImage(with: viewModel.accountViewModel.avatarURL())
+    avatarImageView.setAvatarShape(viewModel.identityContext.appPreferences.avatarShape, dimension: .avatarDimension)
 
     switch viewModel.type {
     case .follow:

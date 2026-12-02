@@ -69,6 +69,17 @@ extension AppPreferences.AnimateAvatars {
   }
 }
 
+extension AppPreferences.AvatarShape {
+  var localizedStringKey: LocalizedStringKey {
+    switch self {
+    case .roundedSquare:
+      return "preferences.media.avatars.shape.rounded-square"
+    case .circle:
+      return "preferences.media.avatars.shape.circle"
+    }
+  }
+}
+
 extension AppPreferences.KeyboardType {
   var localizedStringKey: LocalizedStringKey {
     switch self {

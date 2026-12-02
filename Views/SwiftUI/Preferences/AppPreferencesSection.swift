@@ -124,6 +124,14 @@ struct AppPreferencesSection: View {
             Text(option.localizedStringKey).tag(option)
           }
         }
+        Picker(
+          "preferences.media.avatars.shape",
+          selection: $identityContext.appPreferences.avatarShape
+        ) {
+          ForEach(AppPreferences.AvatarShape.allCases) { option in
+            Text(option.localizedStringKey).tag(option)
+          }
+        }
         Toggle(
           "preferences.media.custom-emojis.animate",
           isOn: $identityContext.appPreferences.animateCustomEmojis

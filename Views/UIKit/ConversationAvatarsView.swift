@@ -17,6 +17,8 @@ final class ConversationAvatarsView: UIView {
         }
       }
 
+      setNeedsLayout()
+
       let accountViewModels = viewModel?.accountViewModels ?? []
       let accountCount = accountViewModels.count
 
@@ -55,7 +57,9 @@ final class ConversationAvatarsView: UIView {
   override func layoutSubviews() {
     super.layoutSubviews()
 
-    layer.cornerRadius = bounds.height / 2
+    if let avatarShape = viewModel?.identityContext.appPreferences.avatarShape {
+      setAvatarShape(avatarShape, dimension: bounds.height)
+    }
   }
 }
 

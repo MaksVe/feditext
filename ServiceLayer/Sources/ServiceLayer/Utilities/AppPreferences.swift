@@ -42,6 +42,13 @@ extension AppPreferences {
     public var id: String { rawValue }
   }
 
+  public enum AvatarShape: String, CaseIterable, Identifiable {
+    case roundedSquare
+    case circle
+
+    public var id: String { rawValue }
+  }
+
   public enum KeyboardType: String, CaseIterable, Identifiable {
     case twitter
     case defaultText
@@ -101,6 +108,19 @@ extension AppPreferences {
       return systemReduceMotion() ? .never : .everywhere
     }
     set { self[.animateAvatars] = newValue.rawValue }
+  }
+
+  public var avatarShape: AvatarShape {
+    get {
+      if let rawValue = self[.avatarShape] as String?,
+        let value = AvatarShape(rawValue: rawValue)
+      {
+        return value
+      }
+
+      return .roundedSquare
+    }
+    set { self[.avatarShape] = newValue.rawValue }
   }
 
   public var keyboardType: KeyboardType {
@@ -285,6 +305,7 @@ extension AppPreferences {
     case requireDoubleTapToReblog
     case requireDoubleTapToFavorite
     case animateAvatars
+    case avatarShape
     case keyboardType
     case animateHeaders
     case animateCustomEmojis

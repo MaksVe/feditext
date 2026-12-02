@@ -64,7 +64,6 @@ extension CompositionView {
 
     addSubview(avatarImageView)
     avatarImageView.translatesAutoresizingMaskIntoConstraints = false
-    avatarImageView.layer.cornerRadius = .avatarDimension / 2
     avatarImageView.clipsToBounds = true
     avatarImageView.setContentHuggingPriority(.required, for: .horizontal)
 
@@ -212,6 +211,7 @@ extension CompositionView {
           : $0.identity.account?.avatarStatic
 
         self.avatarImageView.sd_setImage(with: avatarURL?.url)
+        self.avatarImageView.setAvatarShape($0.appPreferences.avatarShape, dimension: .avatarDimension)
         self.changeIdentityButton.accessibilityLabel = $0.identity.handle
         self.changeIdentityButton.accessibilityHint =
           NSLocalizedString("compose.change-identity-button.accessibility-hint", comment: "")
@@ -336,12 +336,7 @@ extension CompositionView {
   }
 
   fileprivate func changeIdentityMenu(identities: [Identity]) -> UIMenu {
-    let imageTransformer = SDImageRoundCornerTransformer(
-      radius: .greatestFiniteMagnitude,
-      corners: .allCorners,
-      borderWidth: 0,
-      borderColor: nil
-    )
+    let imageTransformer = parentViewModel.identityContext.appPreferences.avatarShape.imageTransformer
 
     return UIMenu(
       children: identities.map { identity in

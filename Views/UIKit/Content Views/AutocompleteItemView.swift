@@ -45,7 +45,6 @@ extension AutocompleteItemView {
     stackView.spacing = .defaultSpacing
 
     stackView.addArrangedSubview(imageView)
-    imageView.layer.cornerRadius = .barButtonItemDimension / 2
     imageView.clipsToBounds = true
     imageView.contentMode = .scaleAspectFill
 
@@ -79,6 +78,7 @@ extension AutocompleteItemView {
         : account.unifiedAvatarStatic.url
 
       imageView.sd_setImage(with: avatarURL)
+      imageView.setAvatarShape(appPreferences.avatarShape, dimension: .barButtonItemDimension)
       imageView.isHidden = false
 
       let mutableDisplayName = NSMutableAttributedString(string: account.displayName)

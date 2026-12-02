@@ -104,13 +104,11 @@ extension MultiNotificationView {
       avatarStackView.sendSubviewToBack(avatarContainerView)
       avatarContainerView.translatesAutoresizingMaskIntoConstraints = false
       avatarContainerView.backgroundColor = .systemBackground
-      avatarContainerView.layer.cornerRadius = .avatarDimension / 2
       avatarContainerView.clipsToBounds = true
 
       let avatarImageView = SDAnimatedImageView()
       avatarContainerView.addSubview(avatarImageView)
       avatarImageView.translatesAutoresizingMaskIntoConstraints = false
-      avatarImageView.layer.cornerRadius = .avatarDimension / 2
       avatarImageView.clipsToBounds = true
       avatarImageView.alpha = CGFloat(maxAvatarCount - i) / CGFloat(maxAvatarCount)
 
@@ -131,7 +129,6 @@ extension MultiNotificationView {
     avatarStackView.addSubview(avatarButton)
     avatarButton.translatesAutoresizingMaskIntoConstraints = false
     avatarButton.setBackgroundImage(.highlightedButtonBackground, for: .highlighted)
-    avatarButton.layer.cornerRadius = .avatarDimension / 2
     avatarButton.clipsToBounds = true
     avatarButton.addAction(
       UIAction { [weak self] _ in self?.multiNotificationConfiguration.viewModel.showAccounts() },
@@ -199,8 +196,13 @@ extension MultiNotificationView {
   fileprivate func applyMultiNotificationConfiguration() {
     let viewModel = multiNotificationConfiguration.viewModel
 
+    let avatarShape = viewModel.identityContext.appPreferences.avatarShape
+    avatarButton.setAvatarShape(avatarShape, dimension: .avatarDimension)
+
     let displayedAccountViewModels = viewModel.accountViewModels.prefix(maxAvatarCount)
     for (i, avatarImageView) in avatarImageViews.enumerated() {
+      avatarImageView.setAvatarShape(avatarShape, dimension: .avatarDimension)
+      avatarImageView.superview?.setAvatarShape(avatarShape, dimension: .avatarDimension)
       if i < displayedAccountViewModels.count {
         avatarImageView.sd_setImage(with: displayedAccountViewModels[i].avatarURL())
         avatarImageView.superview?.isHidden = false

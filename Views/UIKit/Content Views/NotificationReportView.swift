@@ -51,7 +51,6 @@ class NotificationReportView: UIView {
     targetAccountAvatarStackView.addArrangedSubview(UIView())
 
     targetAccountAvatarStackView.addArrangedSubview(targetAccountAvatarImageView)
-    targetAccountAvatarImageView.layer.cornerRadius = targetAvatarDimension / 2
     targetAccountAvatarImageView.clipsToBounds = true
     targetAccountAvatarImageView.translatesAutoresizingMaskIntoConstraints = false
 
@@ -153,6 +152,10 @@ class NotificationReportView: UIView {
         ? targetAccount.avatar.url
         : targetAccount.unifiedAvatarStatic.url
       targetAccountAvatarImageView.sd_setImage(with: avatarUrl)
+      targetAccountAvatarImageView.setAvatarShape(
+        identityContext.appPreferences.avatarShape,
+        dimension: targetAvatarDimension
+      )
 
       targetAccountDisplayNameLabel.isHidden = displayName.isEmpty
       if !displayName.isEmpty {

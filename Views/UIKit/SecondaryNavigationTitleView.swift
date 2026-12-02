@@ -30,7 +30,6 @@ extension SecondaryNavigationTitleView {
   fileprivate func initialSetup() {
     addSubview(avatarImageView)
     avatarImageView.translatesAutoresizingMaskIntoConstraints = false
-    avatarImageView.layer.cornerRadius = .barButtonItemDimension / 2
     avatarImageView.contentMode = .scaleAspectFill
     avatarImageView.clipsToBounds = true
 
@@ -65,6 +64,11 @@ extension SecondaryNavigationTitleView {
   }
 
   fileprivate func applyViewModel() {
+    avatarImageView.setAvatarShape(
+      viewModel.identityContext.appPreferences.avatarShape,
+      dimension: .barButtonItemDimension
+    )
+
     let avatarURL =
       viewModel.identityContext.appPreferences.animateAvatars == .everywhere
       ? viewModel.identityContext.identity.account?.avatar

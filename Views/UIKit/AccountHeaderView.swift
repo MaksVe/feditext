@@ -65,6 +65,7 @@ final class AccountHeaderView: UIView {
           NSLocalizedString("account.header.accessibility-label-%@", comment: ""),
           accountViewModel.displayName
         )
+        applyAvatarShape()
         avatarImageView.sd_setImage(with: accountViewModel.avatarURL(profile: true))
         if let avatarURL = accountViewModel.avatarURL(profile: true) {
           avatarImageView.tag = avatarURL.hashValue
@@ -338,6 +339,13 @@ extension AccountHeaderView {
     return formatter
   }()
 
+  fileprivate func applyAvatarShape() {
+    avatarImageView.setAvatarShape(viewModel.identityContext.appPreferences.avatarShape, dimension: Self.avatarDimension)
+    // Keep the background's corners concentric with the avatar's.
+    avatarBackgroundView.layer.cornerRadius = avatarImageView.layer.cornerRadius + .compactSpacing
+    avatarBackgroundView.layer.cornerCurve = avatarImageView.layer.cornerCurve
+  }
+
   // swiftlint:disable:next function_body_length
   fileprivate func initialSetup() {
     let baseStackView = UIStackView()
@@ -364,14 +372,13 @@ extension AccountHeaderView {
     addSubview(avatarBackgroundView)
     avatarBackgroundView.translatesAutoresizingMaskIntoConstraints = false
     avatarBackgroundView.backgroundColor = .systemBackground
-    avatarBackgroundView.layer.cornerRadius = avatarBackgroundViewDimension / 2
 
     avatarBackgroundView.addSubview(avatarImageView)
     avatarImageView.translatesAutoresizingMaskIntoConstraints = false
     avatarImageView.contentMode = .scaleAspectFill
     avatarImageView.clipsToBounds = true
     avatarImageView.isUserInteractionEnabled = true
-    avatarImageView.layer.cornerRadius = Self.avatarDimension / 2
+    applyAvatarShape()
 
     avatarImageView.addSubview(avatarButton)
     avatarButton.translatesAutoresizingMaskIntoConstraints = false

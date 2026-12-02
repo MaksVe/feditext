@@ -42,7 +42,6 @@ extension IdentityView {
   fileprivate func initialSetup() {
     addSubview(imageView)
     imageView.translatesAutoresizingMaskIntoConstraints = false
-    imageView.layer.cornerRadius = .avatarDimension / 2
     imageView.clipsToBounds = true
     imageView.contentMode = .scaleAspectFill
 
@@ -86,6 +85,7 @@ extension IdentityView {
 
     imageView.sd_setImage(with: viewModel.identity.image)
     imageView.autoPlayAnimatedImage = viewModel.identityContext.appPreferences.animateAvatars == .everywhere
+    imageView.setAvatarShape(viewModel.identityContext.appPreferences.avatarShape, dimension: .avatarDimension)
 
     if let displayName = viewModel.identity.account?.displayName,
       !displayName.isEmpty

@@ -53,6 +53,7 @@ extension ZoomAnimator {
       transitionView.frame = fromReferenceViewFrame
       transitionView.layer.contentsRect = fromReferenceView.layer.contentsRect
       transitionView.layer.cornerRadius = fromReferenceView.layer.cornerRadius
+      transitionView.layer.cornerCurve = fromReferenceView.layer.cornerCurve
       self.transitionView = transitionView
       transitionContext.containerView.addSubview(transitionView)
     }
@@ -124,6 +125,7 @@ extension ZoomAnimator {
 
       self.transitionView?.layer.contentsRect = toReferenceView?.layer.contentsRect ?? .defaultContents
       self.transitionView?.layer.cornerRadius = toReferenceView?.layer.cornerRadius ?? 0
+      self.transitionView?.layer.cornerCurve = toReferenceView?.layer.cornerCurve ?? .circular
 
       toVC.tabBarController?.tabBar.alpha = 1
     } completion: { _ in

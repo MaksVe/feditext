@@ -166,7 +166,6 @@ extension AccountView {
     stackView.alignment = .top
 
     stackView.addArrangedSubview(avatarImageView)
-    avatarImageView.layer.cornerRadius = .avatarDimension / 2
     avatarImageView.clipsToBounds = true
 
     accountTypeStack.axis = .horizontal
@@ -455,6 +454,7 @@ extension AccountView {
     let viewModel = accountConfiguration.viewModel
 
     avatarImageView.sd_setImage(with: viewModel.avatarURL(profile: false))
+    avatarImageView.setAvatarShape(viewModel.identityContext.appPreferences.avatarShape, dimension: .avatarDimension)
 
     let mutableDisplayName = NSMutableAttributedString(string: viewModel.displayName)
 

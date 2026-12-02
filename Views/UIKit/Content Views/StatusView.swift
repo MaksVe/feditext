@@ -477,7 +477,6 @@ extension StatusView {
 
     avatarContainerView.addSubview(avatarImageView)
     avatarImageView.translatesAutoresizingMaskIntoConstraints = false
-    avatarImageView.layer.cornerRadius = .avatarDimension / 2
     avatarImageView.clipsToBounds = true
 
     avatarButton.translatesAutoresizingMaskIntoConstraints = false
@@ -492,7 +491,6 @@ extension StatusView {
 
     avatarContainerView.addSubview(rebloggerAvatarImageView)
     rebloggerAvatarImageView.translatesAutoresizingMaskIntoConstraints = false
-    rebloggerAvatarImageView.layer.cornerRadius = .avatarDimension / 4
     rebloggerAvatarImageView.clipsToBounds = true
     rebloggerAvatarImageView.isHidden = true
 
@@ -635,7 +633,9 @@ extension StatusView {
 
     avatarWidthConstraint.constant = avatarDimension
     avatarHeightConstraint.constant = avatarDimension
-    avatarImageView.layer.cornerRadius = avatarDimension / 2
+    let avatarShape = viewModel.identityContext.appPreferences.avatarShape
+    avatarImageView.setAvatarShape(avatarShape, dimension: avatarDimension)
+    rebloggerAvatarImageView.setAvatarShape(avatarShape, dimension: .avatarDimension / 2)
     rebloggerAvatarImageView.isHidden = !viewModel.isReblog
     rebloggerAvatarImageView.sd_setImage(with: viewModel.isReblog ? viewModel.rebloggerAvatarURL : nil)
 
@@ -1623,12 +1623,7 @@ extension StatusView {
   }
 
   fileprivate func authenticatedIdentitiesMenu(action: @escaping (Identity) -> Void) -> UIMenu {
-    let imageTransformer = SDImageRoundCornerTransformer(
-      radius: .greatestFiniteMagnitude,
-      corners: .allCorners,
-      borderWidth: 0,
-      borderColor: nil
-    )
+    let imageTransformer = statusConfiguration.viewModel.identityContext.appPreferences.avatarShape.imageTransformer
 
     return UIMenu(
       children: statusConfiguration.viewModel

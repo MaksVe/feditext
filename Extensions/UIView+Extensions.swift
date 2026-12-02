@@ -1,7 +1,9 @@
 // Copyright © 2021 Metabolist. All rights reserved.
 
 import Mastodon
+import SDWebImage
 import UIKit
+import ViewModels
 
 extension UIView {
   private static let defaultContentsRectSize = CGSize(width: 1, height: 1)
@@ -35,5 +37,50 @@ extension UIView {
         alpha = isHidden ? 0 : 1
       }
     }
+  }
+
+  /// Shape an avatar, or a view that frames one, with the user's preferred avatar shape.
+  func setAvatarShape(_ shape: AppPreferences.AvatarShape, dimension: CGFloat) {
+    switch shape {
+    case .roundedSquare:
+      layer.cornerRadius = dimension * AppPreferences.AvatarShape.roundedSquareCornerRadiusRatio
+      layer.cornerCurve = .continuous
+    case .circle:
+      layer.cornerRadius = dimension / 2
+      layer.cornerCurve = .circular
+    }
+  }
+}
+
+extension AppPreferences.AvatarShape {
+  /// Rounded square avatars use this fraction of their dimension as the corner radius.
+  fileprivate static let roundedSquareCornerRadiusRatio: CGFloat = 0.22
+
+  /// Clips avatar images to this shape, for places like menus that can't shape a view.
+  var imageTransformer: SDImageTransformer { AvatarShapeImageTransformer(shape: self) }
+}
+
+/// Unlike `SDImageRoundCornerTransformer`, scales the corner radius with each image's size.
+private final class AvatarShapeImageTransformer: NSObject, SDImageTransformer {
+  private let shape: AppPreferences.AvatarShape
+
+  init(shape: AppPreferences.AvatarShape) {
+    self.shape = shape
+  }
+
+  var transformerKey: String { "AvatarShapeImageTransformer(\(shape.rawValue))" }
+
+  func transformedImage(with image: UIImage, forKey key: String) -> UIImage? {
+    let dimension = min(image.size.width, image.size.height)
+    let radius: CGFloat
+
+    switch shape {
+    case .roundedSquare:
+      radius = dimension * AppPreferences.AvatarShape.roundedSquareCornerRadiusRatio
+    case .circle:
+      radius = dimension / 2
+    }
+
+    return image.sd_roundedCornerImage(withRadius: radius, corners: .allCorners, borderWidth: 0, borderColor: nil)
   }
 }

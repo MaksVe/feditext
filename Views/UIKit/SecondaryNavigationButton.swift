@@ -17,7 +17,6 @@ final class SecondaryNavigationButton: UIBarButtonItem {
     )
 
       button.accessibilityLabel = NSLocalizedString("secondary-navigation-button.accessibility-title", comment: "")
-      button.layer.cornerRadius = .barButtonItemDimension / 2
       button.clipsToBounds = true
 
       let avatarImageView = SDAnimatedImageView()
@@ -51,6 +50,12 @@ final class SecondaryNavigationButton: UIBarButtonItem {
         .store(in: &cancellables)
 
       viewModel.identityContext.$appPreferences
+        .map(\.avatarShape)
+        .removeDuplicates()
+        .sink { button.setAvatarShape($0, dimension: .barButtonItemDimension) }
+        .store(in: &cancellables)
+
+      viewModel.identityContext.$appPreferences
         .map { $0.animateAvatars == .everywhere }
         .removeDuplicates()
         .sink { animate in
@@ -64,15 +69,10 @@ final class SecondaryNavigationButton: UIBarButtonItem {
         }
         .store(in: &cancellables)
 
-    let imageTransformer = SDImageRoundCornerTransformer(
-      radius: .greatestFiniteMagnitude,
-      corners: .allCorners,
-      borderWidth: 0,
-      borderColor: nil
-    )
-
     viewModel.$recentIdentities
       .sink { identities in
+        let imageTransformer = viewModel.identityContext.appPreferences.avatarShape.imageTransformer
+
         button.menu = UIMenu(
           children: identities.map { identity in
             UIDeferredMenuElement { completion in

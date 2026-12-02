@@ -107,6 +107,7 @@ final class ZoomDismissalInteractionController: NSObject {
 
         transitionView.layer.contentsRect = toReferenceView?.layer.contentsRect ?? .defaultContents
         transitionView.layer.cornerRadius = toReferenceView?.layer.cornerRadius ?? 0
+        transitionView.layer.cornerCurve = toReferenceView?.layer.cornerCurve ?? .circular
 
         toVC.tabBarController?.tabBar.alpha = 1
       } completion: { _ in

@@ -318,6 +318,9 @@
 "preferences.media.avatars.animate.everywhere" = "En todas partes";
 "preferences.media.avatars.animate.profiles" = "En perfiles";
 "preferences.media.avatars.animate.never" = "Nunca";
+"preferences.media.avatars.shape" = "Forma de los avatares";
+"preferences.media.avatars.shape.rounded-square" = "Cuadrado redondeado";
+"preferences.media.avatars.shape.circle" = "Círculo";
 "preferences.media.custom-emojis.animate" = "Animar emojis personalizados";
 "preferences.media.headers.animate" = "Animar encabezados de perfil";
 "preferences.media.autoplay" = "Reproducción automática";
