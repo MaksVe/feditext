@@ -3,7 +3,7 @@
 import Foundation
 import ViewModels
 
-extension ShareExtensionError: LocalizedError {
+extension ShareExtensionError: @retroactive LocalizedError {
   public var errorDescription: String? {
     switch self {
     case .noAccountFound:

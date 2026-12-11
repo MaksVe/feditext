@@ -21,7 +21,7 @@ struct AddIdentityView: UIViewControllerRepresentable {
   }
 }
 
-extension AddIdentityError: LocalizedError {
+extension AddIdentityError: @retroactive LocalizedError {
   public var errorDescription: String? {
     switch self {
     case .unableToConnectToInstance:

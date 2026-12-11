@@ -58,7 +58,7 @@ struct RegistrationView: View {
   }
 }
 
-extension RegistrationError: LocalizedError {
+extension RegistrationError: @retroactive LocalizedError {
   public var errorDescription: String? {
     switch self {
     case .passwordConfirmationMismatch:
