@@ -104,7 +104,7 @@ final class TimelinesViewController: UIPageViewController {
 
     displayFilterTimelineActionViewModel.$filtering
       .receive(on: DispatchQueue.main)
-      .sink { [weak self] filtering in
+      .sink { [weak self, weak displayFilterTimelineActionViewModel] filtering in
         self?.navigationItem.rightBarButtonItem = .init(
           title: NSLocalizedString(
             "timelines.display-filter.edit",

@@ -1360,7 +1360,7 @@ extension StatusView {
       return [
         UIAccessibilityCustomAction(
           name: NSLocalizedString("status.filtered.show", comment: "")
-        ) { [weak self] _ in
+        ) { _ in
           viewModel.toggleShowFiltered()
 
           return true
@@ -1493,7 +1493,7 @@ extension StatusView {
         actions.append(
           UIAccessibilityCustomAction(
             name: NSLocalizedString("status.filtered.re-hide", comment: "")
-          ) { [weak self] _ in
+          ) { _ in
             viewModel.toggleShowFiltered()
 
             return true

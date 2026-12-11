@@ -376,7 +376,7 @@ extension CompositionInputAccessoryView: UICollectionViewDelegate {
       !emoji.skinToneVariations.isEmpty
     else { return nil }
 
-    return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
+    return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
       UIMenu(
         children: ([emoji] + emoji.skinToneVariations)
           .map { skinToneVariation in

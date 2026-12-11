@@ -1040,7 +1040,7 @@ extension TableViewController {
     case .context(let contextTimelineActionViewModel):
       contextTimelineActionViewModel.$expandAll
         .receive(on: DispatchQueue.main)
-        .sink { [weak self] expandAllState in
+        .sink { [weak self, weak contextTimelineActionViewModel] expandAllState in
           switch expandAllState {
           case .expand:
             self?.navigationItem.rightBarButtonItem = UIBarButtonItem(
@@ -1067,7 +1067,7 @@ extension TableViewController {
     case .tag(let tagTimelineActionViewModel):
       tagTimelineActionViewModel.$tag
         .receive(on: DispatchQueue.main)
-        .sink { [weak self] tag in
+        .sink { [weak self, weak tagTimelineActionViewModel] tag in
           switch tag.following {
           case nil:
             self?.navigationItem.rightBarButtonItem = nil
@@ -1127,7 +1127,7 @@ extension TableViewController {
         .store(in: &cancellables)
 
       conversationsTimelineActionViewModel.$inProgress
-        .sink(receiveValue: { [weak self] inProgress in
+        .sink(receiveValue: { [weak self, weak conversationsTimelineActionViewModel] inProgress in
           if inProgress {
             let activityIndicator = UIActivityIndicatorView(style: .medium)
             activityIndicator.startAnimating()
@@ -1139,9 +1139,8 @@ extension TableViewController {
                 comment: ""
               ),
               image: .init(systemName: "checkmark.rectangle.stack"),
-              primaryAction: .init { [weak self, weak conversationsTimelineActionViewModel] _ in
-                guard let self = self,
-                  let conversationsTimelineActionViewModel = conversationsTimelineActionViewModel
+              primaryAction: .init { [weak conversationsTimelineActionViewModel] _ in
+                guard let conversationsTimelineActionViewModel = conversationsTimelineActionViewModel
                 else { return }
 
                 // Detached task so marking can happen in the background.

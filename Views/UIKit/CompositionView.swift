@@ -340,7 +340,7 @@ extension CompositionView {
 
     return UIMenu(
       children: identities.map { identity in
-        UIDeferredMenuElement { completion in
+        UIDeferredMenuElement { [weak self] completion in
           let action = UIAction(title: identity.handle) { [weak self] _ in
             self?.parentViewModel.changeIdentity(identity)
           }
