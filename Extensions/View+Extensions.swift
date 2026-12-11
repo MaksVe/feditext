@@ -2,6 +2,7 @@
 
 import Foundation
 import Mastodon
+import ServiceLayer
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers

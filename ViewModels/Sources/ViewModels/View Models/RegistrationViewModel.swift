@@ -4,6 +4,7 @@ import Combine
 import Foundation
 import HTTP
 import Mastodon
+import MastodonAPI
 import ServiceLayer
 
 public enum RegistrationError: Error {
