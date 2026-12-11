@@ -340,7 +340,7 @@ extension AccountViewModel {
 
 extension AccountViewModel {
   fileprivate func ignorableOutputEvent(_ action: AnyPublisher<Never, Error>) {
-    eventsSubject.send(action.map { _ in .ignorableOutput }.eraseToAnyPublisher())
+    eventsSubject.send(action.ignorableOutputEvents().eraseToAnyPublisher())
   }
 
   fileprivate func accountListEdit(_ action: AnyPublisher<Never, Error>, event: CollectionItemEvent.AccountListEdit) {

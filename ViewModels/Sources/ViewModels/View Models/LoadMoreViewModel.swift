@@ -30,7 +30,7 @@ extension LoadMoreViewModel {
           receiveSubscription: { [weak self] _ in self?.loading = true },
           receiveCompletion: { [weak self] _ in self?.loading = false }
         )
-        .map { _ in CollectionItemEvent.ignorableOutput }
+        .ignorableOutputEvents()
         .eraseToAnyPublisher()
     )
   }

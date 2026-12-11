@@ -377,7 +377,7 @@ extension StatusViewModel {
   public func toggleShowContent() {
     eventsSubject.send(
       statusService.toggleShowContent()
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .eraseToAnyPublisher()
     )
   }
@@ -385,7 +385,7 @@ extension StatusViewModel {
   public func toggleShowAttachments() {
     eventsSubject.send(
       statusService.toggleShowAttachments()
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .eraseToAnyPublisher()
     )
   }
@@ -393,7 +393,7 @@ extension StatusViewModel {
   public func toggleShowFiltered() {
     eventsSubject.send(
       statusService.toggleShowFiltered()
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .eraseToAnyPublisher()
     )
   }
@@ -540,7 +540,7 @@ extension StatusViewModel {
   public func toggleReblogged(identityId: Identity.Id? = nil) {
     eventsSubject.send(
       statusService.toggleReblogged(identityId: identityId)
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .catch { [weak self] in self?.handleToasts($0) ?? Fail(error: $0).eraseToAnyPublisher() }
         .eraseToAnyPublisher()
     )
@@ -549,7 +549,7 @@ extension StatusViewModel {
   public func toggleFavorited(identityId: Identity.Id? = nil) {
     eventsSubject.send(
       statusService.toggleFavorited(identityId: identityId)
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .catch { [weak self] in self?.handleToasts($0) ?? Fail(error: $0).eraseToAnyPublisher() }
         .eraseToAnyPublisher()
     )
@@ -558,7 +558,7 @@ extension StatusViewModel {
   public func toggleBookmarked() {
     eventsSubject.send(
       statusService.toggleBookmarked()
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .catch { [weak self] in self?.handleToasts($0) ?? Fail(error: $0).eraseToAnyPublisher() }
         .eraseToAnyPublisher()
     )
@@ -579,7 +579,7 @@ extension StatusViewModel {
   public func toggleMuted() {
     eventsSubject.send(
       statusService.toggleMuted()
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .catch { [weak self] in self?.handleToasts($0) ?? Fail(error: $0).eraseToAnyPublisher() }
         .eraseToAnyPublisher()
     )
@@ -656,7 +656,7 @@ extension StatusViewModel {
   public func vote() {
     eventsSubject.send(
       statusService.vote(selectedOptions: pollOptionSelections)
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .eraseToAnyPublisher()
     )
   }
@@ -664,7 +664,7 @@ extension StatusViewModel {
   public func refreshPoll() {
     eventsSubject.send(
       statusService.refreshPoll()
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .eraseToAnyPublisher()
     )
   }
@@ -728,7 +728,7 @@ extension StatusViewModel {
     eventsSubject.send(
       statusService
         .addReaction(name: name)
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .catch { [weak self] in self?.handleToasts($0) ?? Fail(error: $0).eraseToAnyPublisher() }
         .eraseToAnyPublisher()
     )
@@ -739,7 +739,7 @@ extension StatusViewModel {
     eventsSubject.send(
       statusService
         .removeReaction(name: name)
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .catch { [weak self] in self?.handleToasts($0) ?? Fail(error: $0).eraseToAnyPublisher() }
         .eraseToAnyPublisher()
     )

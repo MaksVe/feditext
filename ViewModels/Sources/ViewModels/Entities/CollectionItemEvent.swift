@@ -1,5 +1,6 @@
 // Copyright © 2020 Metabolist. All rights reserved.
 
+import Combine
 import Foundation
 import Mastodon
 import ServiceLayer
@@ -46,5 +47,20 @@ extension CollectionItemEvent {
     case acceptFollowRequest
     case rejectFollowRequest
     case removeFollowSuggestion
+  }
+}
+
+extension Publisher where Output == Never {
+  /// Retypes a publisher that never emits values as a publisher of collection item events.
+  func ignorableOutputEvents() -> Publishers.CompactMap<Self, CollectionItemEvent> {
+    discardingOutput()
+  }
+}
+
+private extension Publisher {
+  /// Drops all output. Lives in an unconstrained extension so the compiler doesn't flag
+  /// the closure as "will never be executed" when `Output` is `Never`.
+  func discardingOutput<T>() -> Publishers.CompactMap<Self, T> {
+    compactMap { _ in nil }
   }
 }

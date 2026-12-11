@@ -41,7 +41,7 @@ extension AnnouncementViewModel {
 
     eventsSubject.send(
       announcementService.dismiss()
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .eraseToAnyPublisher()
     )
   }
@@ -57,7 +57,7 @@ extension AnnouncementViewModel {
   public func addReaction(name: String) {
     eventsSubject.send(
       announcementService.addReaction(name: name)
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .eraseToAnyPublisher()
     )
   }
@@ -65,7 +65,7 @@ extension AnnouncementViewModel {
   public func removeReaction(name: String) {
     eventsSubject.send(
       announcementService.removeReaction(name: name)
-        .map { _ in .ignorableOutput }
+        .ignorableOutputEvents()
         .eraseToAnyPublisher()
     )
   }
