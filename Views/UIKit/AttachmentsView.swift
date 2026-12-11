@@ -87,7 +87,7 @@ final class AttachmentsView: UIView {
           type = .unknown
         }
 
-        var accessibilityAttributedLabel = NSMutableAttributedString(
+        let accessibilityAttributedLabel = NSMutableAttributedString(
           string: type.accessibilityNames(count: viewModel.attachmentViewModels.count)
         )
 

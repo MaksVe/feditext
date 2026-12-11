@@ -255,7 +255,7 @@ extension AttachmentView {
       uncaptionedLabel.bottomAnchor.constraint(equalTo: layoutMarginsGuide.bottomAnchor),
     ])
 
-    var accessibilityAttributedLabel = NSMutableAttributedString(
+    let accessibilityAttributedLabel = NSMutableAttributedString(
       string: viewModel.attachment.type.accessibilityName
     )
 
