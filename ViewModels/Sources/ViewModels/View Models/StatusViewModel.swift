@@ -427,6 +427,15 @@ extension StatusViewModel {
           .setFailureType(to: Error.self)
           .eraseToAnyPublisher()
       )
+    } else if case .mention(let userUrl) = AppUrl(url: url),
+      let mention = statusService.status.displayStatus.mentions.first(where: { $0.url.url == userUrl }) {
+      // The status already tells us which local account this mention refers to,
+      // so open the profile directly instead of asking the instance to resolve the URL.
+      eventsSubject.send(
+        Just(.navigation(.profile(statusService.navigationService.profileService(id: mention.id))))
+          .setFailureType(to: Error.self)
+          .eraseToAnyPublisher()
+      )
     } else {
       eventsSubject.send(
         statusService.navigationService.lookup(url: url, identityId: identityContext.identity.id)

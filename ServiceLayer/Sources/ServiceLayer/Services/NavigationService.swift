@@ -2,6 +2,7 @@
 
 import AppUrls
 import Combine
+import CombineInterop
 import DB
 import Foundation
 import Mastodon
@@ -293,11 +294,61 @@ extension NavigationService {
           return Just(navigation).eraseToAnyPublisher()
         }
 
-        // Didn't find anything in the DB. Do a WebFinger lookup.
-        return webfinger(url: url, type: type, cacheKey: cacheKey)
+        // Didn't find anything in the DB.
+        // Mentions and other typed lookups always go to the server.
+        guard type == nil else {
+          return webfinger(url: url, type: type, cacheKey: cacheKey)
+        }
+
+        // For plain links, first ask the target site directly whether this is an ActivityPub object.
+        // Resolving through the instance can be very slow (Pleroma/Akkoma fetch and parse the page),
+        // so skip it entirely for ordinary web pages.
+        return Future(async: { await Self.mightBeActivityPub(url: url) })
+          .flatMap { mightBeActivityPub -> AnyPublisher<Navigation, Never> in
+            if mightBeActivityPub {
+              return webfinger(url: url, type: type, cacheKey: cacheKey)
+            }
+            Self.navigationCache.setObject(.url, forKey: cacheKey)
+            return Just(.url(url)).eraseToAnyPublisher()
+          }
+          .eraseToAnyPublisher()
       }
       .eraseToAnyPublisher()
   }
+
+  /// Asks the server hosting `url` for an ActivityPub representation, without involving our instance.
+  /// Returns `false` only when the site clearly answered with something else (an HTML page, an image, etc.).
+  /// Anything ambiguous (errors, timeouts, 401s from authorized-fetch servers, JSON) returns `true`
+  /// so that fediverse links keep opening in the app.
+  private static func mightBeActivityPub(url: URL) async -> Bool {
+    guard let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http" else {
+      return true
+    }
+
+    var request = URLRequest(url: url, timeoutInterval: activityPubProbeTimeout)
+    request.setValue(
+      "application/activity+json, application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\"",
+      forHTTPHeaderField: "Accept"
+    )
+
+    do {
+      // `bytes(for:)` returns as soon as headers arrive; we never read the body.
+      let (bytes, response) = try await URLSession.shared.bytes(for: request)
+      bytes.task.cancel()
+      guard let httpResponse = response as? HTTPURLResponse,
+        (200..<300).contains(httpResponse.statusCode),
+        let contentType = httpResponse.value(forHTTPHeaderField: "Content-Type")?.lowercased()
+      else {
+        return true
+      }
+      return contentType.contains("json")
+    } catch {
+      return true
+    }
+  }
+
+  /// How long to wait for a linked site to answer the ActivityPub probe.
+  private static let activityPubProbeTimeout: TimeInterval = 5
 
   /// Look up a URL in the content database.
   /// Returns up to one value.
