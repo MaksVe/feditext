@@ -44,7 +44,10 @@ final class CompositionInputAccessoryView: UIView {
       .init(
         frame: .init(
           origin: .zero,
-          size: .init(width: UIScreen.main.bounds.width, height: .minimumButtonDimension)
+          size: .init(
+            width: UIScreen.main.bounds.width,
+            height: .minimumButtonDimension + Self.toolbarBottomPadding
+          )
         )
       )
 
@@ -65,6 +68,17 @@ final class CompositionInputAccessoryView: UIView {
 
 extension CompositionInputAccessoryView {
   fileprivate static let autocompleteCollectionViewMaxHeight: CGFloat = 150
+
+  /// Since iOS 26 the keyboard is a floating Liquid Glass panel with rounded top corners
+  /// that visually encroaches on the bottom of the input accessory view,
+  /// so keep the toolbar clear of it.
+  fileprivate static var toolbarBottomPadding: CGFloat {
+    if #available(iOS 26, *) {
+      return .defaultSpacing
+    } else {
+      return 0
+    }
+  }
 
   /// This constraint is applied by iOS when this view is set as an input accessory view, and controls its total height.
   fileprivate var heightConstraint: NSLayoutConstraint? {
@@ -102,7 +116,7 @@ extension CompositionInputAccessoryView {
       autocompleteCollectionView.bottomAnchor.constraint(equalTo: toolbar.topAnchor),
       toolbar.leadingAnchor.constraint(equalTo: leadingAnchor),
       toolbar.trailingAnchor.constraint(equalTo: trailingAnchor),
-      toolbar.bottomAnchor.constraint(equalTo: bottomAnchor),
+      toolbar.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -Self.toolbarBottomPadding),
       toolbar.heightAnchor.constraint(equalToConstant: .minimumButtonDimension),
       autocompleteCollectionViewHeightConstraint,
     ])
@@ -545,7 +559,8 @@ extension CompositionInputAccessoryView {
     autocompleteCollectionViewHeightConstraint.constant = autocompleteCollectionViewHeight
     autocompleteCollectionView.alpha = autocompleteCollectionViewHeightConstraint.constant == .hairline ? 0 : 1
 
-    heightConstraint?.constant = .minimumButtonDimension + autocompleteCollectionViewHeight
+    heightConstraint?.constant =
+      .minimumButtonDimension + Self.toolbarBottomPadding + autocompleteCollectionViewHeight
     updateConstraints()
     superview?.superview?.layoutIfNeeded()
   }
