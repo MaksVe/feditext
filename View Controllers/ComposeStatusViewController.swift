@@ -19,6 +19,8 @@ final class ComposeStatusViewController: UIViewController {
   private let imagePickerResults = PassthroughSubject<[UIImagePickerController.InfoKey: Any]?, Never>()
   private let documentPickerResults = PassthroughSubject<[URL]?, Never>()
   private var cancellables = Set<AnyCancellable>()
+  /// Height of the most recently shown keyboard, including any input accessory view.
+  private var lastKeyboardHeight: CGFloat?
 
   init(viewModel: ComposeStatusViewModel, rootViewModel: RootViewModel?) {
     self.viewModel = viewModel
@@ -430,11 +432,26 @@ extension ComposeStatusViewController {
 
           navigation.removeFromParent()
           navigation.preferredContentSize = CGSize(width: 100, height: 100)
-          picker.searchBar.becomeFirstResponder()
+          picker.searchField.becomeFirstResponder()
           self?.present(navigation, animated: true)
+        } keyboardAction: { _ in
+          (fromView as? UITextView)?.inputView = nil
+          (fromView as? UITextField)?.inputView = nil
+          fromView.reloadInputViews()
         }
 
       let pickerNavigation = UINavigationController(rootViewController: emojiPickerController)
+
+      // Replace the keyboard with a picker of the same height, so the layout doesn't jump.
+      // The keyboard frame includes the input accessory view, which stays on screen above the picker.
+      if let lastKeyboardHeight = lastKeyboardHeight {
+        let pickerHeight = lastKeyboardHeight - (fromView.inputAccessoryView?.bounds.height ?? 0)
+
+        if pickerHeight > 0 {
+          pickerNavigation.view.frame = CGRect(x: 0, y: 0, width: view.bounds.width, height: pickerHeight)
+          pickerNavigation.view.autoresizingMask = .flexibleWidth
+        }
+      }
 
       (fromView as? UITextView)?.inputView = pickerNavigation.view
       (fromView as? UITextField)?.inputView = pickerNavigation.view
@@ -499,6 +516,7 @@ extension ComposeStatusViewController {
       contentInsetBottom = 0
     } else {
       contentInsetBottom = convertedFrame.height - view.safeAreaInsets.bottom
+      lastKeyboardHeight = keyboardFrameEnd.height
     }
 
     self.scrollView.contentInset.bottom = contentInsetBottom

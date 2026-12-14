@@ -5,12 +5,14 @@ import UIKit
 import ViewModels
 
 final class EmojiPickerViewController: UICollectionViewController {
-  let searchBar = UISearchBar()
+  let searchField = UISearchTextField()
 
   private let viewModel: EmojiPickerViewModel
   private let selectionAction: (EmojiPickerViewController, PickerEmoji) -> Void
   private let deletionAction: ((EmojiPickerViewController) -> Void)?
   private let searchPresentationAction: ((EmojiPickerViewController, UINavigationController) -> Void)?
+  private let keyboardAction: ((EmojiPickerViewController) -> Void)?
+  private let keyboardButton = UIBarButtonItem()
   private let skinToneButton = UIBarButtonItem()
   private let deleteButton = UIBarButtonItem()
   private let closeButton = UIBarButtonItem(systemItem: .close)
@@ -68,12 +70,14 @@ final class EmojiPickerViewController: UICollectionViewController {
     viewModel: EmojiPickerViewModel,
     selectionAction: @escaping (EmojiPickerViewController, PickerEmoji) -> Void,
     deletionAction: ((EmojiPickerViewController) -> Void)?,
-    searchPresentationAction: ((EmojiPickerViewController, UINavigationController) -> Void)?
+    searchPresentationAction: ((EmojiPickerViewController, UINavigationController) -> Void)?,
+    keyboardAction: ((EmojiPickerViewController) -> Void)? = nil
   ) {
     self.viewModel = viewModel
     self.selectionAction = selectionAction
     self.deletionAction = deletionAction
     self.searchPresentationAction = searchPresentationAction
+    self.keyboardAction = keyboardAction
 
     super.init(collectionViewLayout: Self.layout())
   }
@@ -87,19 +91,23 @@ final class EmojiPickerViewController: UICollectionViewController {
   override func viewDidLoad() {
     super.viewDidLoad()
 
-    searchBar.translatesAutoresizingMaskIntoConstraints = false
-    searchBar.searchBarStyle = .minimal
-    searchBar.placeholder = NSLocalizedString("emoji.search", comment: "")
-    searchBar.searchTextField.addAction(
+    // A bare search field centered in a button-height container, rather than a `UISearchBar`,
+    // whose own padding pushes its field out of line with the bar buttons next to it.
+    let titleView = SearchFieldTitleView()
+
+    titleView.addSubview(searchField)
+    searchField.translatesAutoresizingMaskIntoConstraints = false
+    searchField.placeholder = NSLocalizedString("emoji.search", comment: "")
+    searchField.addAction(
       UIAction { [weak self] _ in
-        self?.viewModel.query = self?.searchBar.text ?? ""
+        self?.viewModel.query = self?.searchField.text ?? ""
         self?.collectionView.setContentOffset(.zero, animated: false)
       },
       for: .editingChanged
     )
-    navigationItem.titleView = searchBar
+    navigationItem.titleView = titleView
 
-    searchBar.addSubview(presentSearchButton)
+    searchField.addSubview(presentSearchButton)
     presentSearchButton.translatesAutoresizingMaskIntoConstraints = false
     presentSearchButton.accessibilityLabel = NSLocalizedString("emoji.search", comment: "")
     presentSearchButton.addAction(UIAction { [weak self] _ in self?.presentSearch() }, for: .touchUpInside)
@@ -128,6 +136,18 @@ final class EmojiPickerViewController: UICollectionViewController {
       navigationItem.rightBarButtonItem = skinToneButton
     }
 
+    // When the picker replaces the keyboard, offer a way back to the keyboard.
+    if keyboardAction != nil {
+      keyboardButton.primaryAction = UIAction(image: UIImage(systemName: "keyboard")) { [weak self] _ in
+        guard let self = self else { return }
+
+        self.keyboardAction?(self)
+      }
+      keyboardButton.accessibilityLabel =
+        NSLocalizedString("emoji.keyboard-button.accessibility-label", comment: "")
+      navigationItem.leftBarButtonItem = keyboardButton
+    }
+
     closeButton.primaryAction = UIAction { [weak self] _ in
       self?.presentingViewController?.dismiss(animated: true)
     }
@@ -138,10 +158,14 @@ final class EmojiPickerViewController: UICollectionViewController {
     collectionView.shouldGroupAccessibilityChildren = true
 
     NSLayoutConstraint.activate([
-      presentSearchButton.leadingAnchor.constraint(equalTo: searchBar.leadingAnchor),
-      presentSearchButton.topAnchor.constraint(equalTo: searchBar.topAnchor),
-      presentSearchButton.trailingAnchor.constraint(equalTo: searchBar.trailingAnchor),
-      presentSearchButton.bottomAnchor.constraint(equalTo: searchBar.bottomAnchor),
+      searchField.leadingAnchor.constraint(equalTo: titleView.leadingAnchor),
+      searchField.trailingAnchor.constraint(equalTo: titleView.trailingAnchor),
+      searchField.centerYAnchor.constraint(equalTo: titleView.centerYAnchor),
+      searchField.heightAnchor.constraint(equalToConstant: .minimumButtonDimension),
+      presentSearchButton.leadingAnchor.constraint(equalTo: searchField.leadingAnchor),
+      presentSearchButton.topAnchor.constraint(equalTo: searchField.topAnchor),
+      presentSearchButton.trailingAnchor.constraint(equalTo: searchField.trailingAnchor),
+      presentSearchButton.bottomAnchor.constraint(equalTo: searchField.bottomAnchor),
     ])
 
     viewModel.$emoji
@@ -154,12 +178,12 @@ final class EmojiPickerViewController: UICollectionViewController {
       }
       .store(in: &cancellables)
 
-    if let currentKeyboardLanguageIdentifier = searchBar.textInputMode?.primaryLanguage {
+    if let currentKeyboardLanguageIdentifier = searchField.textInputMode?.primaryLanguage {
       viewModel.locale = Locale(identifier: currentKeyboardLanguageIdentifier)
     }
 
     NotificationCenter.default.publisher(for: UITextInputMode.currentInputModeDidChangeNotification)
-      .compactMap { [weak self] _ in self?.searchBar.textInputMode?.primaryLanguage }
+      .compactMap { [weak self] _ in self?.searchField.textInputMode?.primaryLanguage }
       .compactMap(Locale.init(identifier:))
       .assign(to: \.locale, on: viewModel)
       .store(in: &cancellables)
@@ -195,6 +219,14 @@ final class EmojiPickerViewController: UICollectionViewController {
           }
       )
     }
+  }
+}
+
+/// Navigation bar title view that is as wide as the bar allows and as tall as a bar button,
+/// so a search field centered in it lines up with the buttons on either side.
+private final class SearchFieldTitleView: UIView {
+  override var intrinsicContentSize: CGSize {
+    CGSize(width: UIView.layoutFittingExpandedSize.width, height: .minimumButtonDimension)
   }
 }
 
