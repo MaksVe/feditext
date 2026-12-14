@@ -5,7 +5,6 @@ import Mastodon
 import SDWebImage
 import SwiftUI
 import ViewModels
-import WebKit
 
 final class AddIdentityViewController: UIViewController {
   private let viewModel: AddIdentityViewModel
@@ -26,23 +25,12 @@ final class AddIdentityViewController: UIViewController {
   private let activityIndicator = UIActivityIndicatorView(style: .large)
   private let joinButton = CapsuleButton()
   private let browseButton = CapsuleButton()
-  private let whatIsMastodonBackgroundView = UIView()
-  private let whatIsMastodonStackView = UIStackView()
-  private let whatIsMastodonLabel = UILabel()
-  private let whatIsMastodonVideoView: WKWebView
-  private let getStartedButton = CapsuleButton()
   private var cancellables = Set<AnyCancellable>()
 
   init(viewModel: AddIdentityViewModel, rootViewModel: RootViewModel, displayWelcome: Bool) {
     self.viewModel = viewModel
     self.rootViewModel = rootViewModel
     self.displayWelcome = displayWelcome
-
-    let configuration = WKWebViewConfiguration()
-
-    configuration.allowsInlineMediaPlayback = true
-
-    whatIsMastodonVideoView = WKWebView(frame: .zero, configuration: configuration)
 
     super.init(nibName: nil, bundle: nil)
   }
@@ -74,9 +62,6 @@ extension AddIdentityViewController: UITextFieldDelegate {
 
 extension AddIdentityViewController {
   fileprivate static let verticalSpacing: CGFloat = 20
-  fileprivate static let whatIsMastodonVideoURL = URL(
-    string: "https://www.youtube.com/embed/IPSbNdBmWKE?playsinline=1"
-  )!
 
   // swiftlint:disable:next function_body_length
   fileprivate func configureViews() {
@@ -159,44 +144,6 @@ extension AddIdentityViewController {
     )
     browseButton.isHiddenStackViewSafe = true
 
-    whatIsMastodonBackgroundView.backgroundColor = .secondarySystemBackground
-    whatIsMastodonBackgroundView.clipsToBounds = true
-    whatIsMastodonBackgroundView.layer.cornerRadius = .defaultCornerRadius
-
-    whatIsMastodonStackView.translatesAutoresizingMaskIntoConstraints = false
-    whatIsMastodonStackView.axis = .vertical
-    whatIsMastodonStackView.spacing = .defaultSpacing * 2
-
-    whatIsMastodonLabel.adjustsFontForContentSizeCategory = true
-    whatIsMastodonLabel.font = .preferredFont(forTextStyle: .headline)
-    whatIsMastodonLabel.textAlignment = .center
-    whatIsMastodonLabel.text = NSLocalizedString("add-identity.what-is-mastodon", comment: "")
-
-    getStartedButton.setTitle(NSLocalizedString("add-identity.get-started", comment: ""), for: .normal)
-    getStartedButton.addAction(
-      UIAction { [weak self] _ in
-        self?.urlTextField.resignFirstResponder()
-        self?
-          .present(
-            UINavigationController(
-              rootViewController: InstancePickerViewController {
-                self?.viewModel.urlFieldText = $1
-                self?.urlTextField.text = $1
-                self?.urlTextField.becomeFirstResponder()
-                self?.dismiss(animated: true)
-              }
-            ),
-            animated: true
-          )
-      },
-      for: .touchUpInside
-    )
-
-    whatIsMastodonVideoView.scrollView.isScrollEnabled = false
-    whatIsMastodonVideoView.clipsToBounds = true
-    whatIsMastodonVideoView.layer.cornerRadius = .defaultCornerRadius
-    whatIsMastodonVideoView.load(.init(url: Self.whatIsMastodonVideoURL))
-
     for button in [logInButton, joinButton, browseButton] {
       button.setContentCompressionResistancePriority(.required, for: .vertical)
     }
@@ -219,11 +166,6 @@ extension AddIdentityViewController {
     buttonsStackView.addArrangedSubview(joinButton)
     buttonsStackView.addArrangedSubview(browseButton)
     buttonsStackView.addArrangedSubview(UIView())
-    stackView.addArrangedSubview(whatIsMastodonBackgroundView)
-    whatIsMastodonBackgroundView.addSubview(whatIsMastodonStackView)
-    whatIsMastodonStackView.addArrangedSubview(whatIsMastodonLabel)
-    whatIsMastodonStackView.addArrangedSubview(whatIsMastodonVideoView)
-    whatIsMastodonStackView.addArrangedSubview(getStartedButton)
   }
 
   fileprivate func setupConstraints() {
@@ -246,26 +188,6 @@ extension AddIdentityViewController {
       stackView.widthAnchor.constraint(equalTo: scrollView.readableContentGuide.widthAnchor),
       stackView.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor),
       instanceImageViewWidthConstraint,
-      whatIsMastodonStackView.leadingAnchor.constraint(
-        equalTo: whatIsMastodonBackgroundView.leadingAnchor,
-        constant: .defaultSpacing * 2
-      ),
-      whatIsMastodonStackView.topAnchor.constraint(
-        equalTo: whatIsMastodonBackgroundView.topAnchor,
-        constant: .defaultSpacing * 2
-      ),
-      whatIsMastodonStackView.trailingAnchor.constraint(
-        equalTo: whatIsMastodonBackgroundView.trailingAnchor,
-        constant: -.defaultSpacing * 2
-      ),
-      whatIsMastodonStackView.bottomAnchor.constraint(
-        equalTo: whatIsMastodonBackgroundView.bottomAnchor,
-        constant: -.defaultSpacing * 2
-      ),
-      whatIsMastodonVideoView.widthAnchor.constraint(
-        equalTo: whatIsMastodonVideoView.heightAnchor,
-        multiplier: 16 / 9
-      ),
     ])
   }
 
@@ -295,7 +217,6 @@ extension AddIdentityViewController {
       promptLabel.alpha = 0
       urlTextField.alpha = 0
       logInButton.alpha = 0
-      whatIsMastodonBackgroundView.alpha = 0
 
       UIView.animate(withDuration: .longAnimationDuration * 2) {
         self.welcomeLabel.alpha = 1
@@ -313,11 +234,7 @@ extension AddIdentityViewController {
               UIView.animate(withDuration: .longAnimationDuration) {
                 self.logInButton.alpha = 1
               } completion: { _ in
-                UIView.animate(withDuration: .longAnimationDuration) {
-                  self.whatIsMastodonBackgroundView.alpha = 1
-                } completion: { _ in
-                  self.urlTextField.becomeFirstResponder()
-                }
+                self.urlTextField.becomeFirstResponder()
               }
             }
           }
