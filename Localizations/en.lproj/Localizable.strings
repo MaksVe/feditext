@@ -148,7 +148,6 @@
 "compose.content-warning-button.add" = "Add content warning";
 "compose.content-warning-button.remove" = "Remove content warning";
 "compose.emoji-button" = "Emoji picker";
-"compose.language-button.not-selected" = "??";
 "compose.language-button.accessibility-label-%@" = "Language: %@";
 "compose.language-button.accessibility-label-not-selected" = "Language not selected";
 "compose.mark-media-sensitive" = "Mark media as sensitive";

@@ -211,17 +211,21 @@ extension CompositionInputAccessoryView {
 
     viewModel.$language
       .sink {
+        // Show the selected language's tag, or a generic language icon if there isn't one.
         if let tag = $0 {
+          languageButton.image = nil
           languageButton.title = tag
+          languageButton.accessibilityLabel = nil
           languageButton.accessibilityHint = String.localizedStringWithFormat(
             NSLocalizedString("compose.language-button.accessibility-label-%@", comment: ""),
             PrefsLanguage(tag: tag).localized
           )
         } else {
-          languageButton.title =
-            NSLocalizedString("compose.language-button.not-selected", comment: "")
-          languageButton.accessibilityHint =
+          languageButton.title = nil
+          languageButton.image = UIImage(systemName: "translate")
+          languageButton.accessibilityLabel =
             NSLocalizedString("compose.language-button.accessibility-label-not-selected", comment: "")
+          languageButton.accessibilityHint = nil
         }
       }
       .store(in: &cancellables)
