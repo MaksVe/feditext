@@ -18,6 +18,7 @@ final class CompositionView: UIView {
   let attachmentUploadsStackView = UIStackView()
   let pollView: CompositionPollView
   let markAttachmentsSensitiveView: MarkAttachmentsSensitiveView
+  let charactersLabel = UILabel()
 
   private let viewModel: CompositionViewModel
   private let parentViewModel: ComposeStatusViewModel
@@ -138,6 +139,19 @@ extension CompositionView {
     markAttachmentsSensitiveView.isHiddenStackViewSafe = true
     stackView.addArrangedSubview(pollView)
     pollView.isHiddenStackViewSafe = true
+    stackView.addArrangedSubview(charactersLabel)
+    charactersLabel.adjustsFontForContentSizeCategory = true
+    // Monospaced digits so the counter doesn't wiggle while typing.
+    charactersLabel.font = UIFontMetrics(forTextStyle: .footnote).scaledFont(
+      for: .monospacedDigitSystemFont(
+        ofSize: UIFont.preferredFont(
+          forTextStyle: .footnote,
+          compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)
+        ).pointSize,
+        weight: .regular
+      )
+    )
+    charactersLabel.textAlignment = effectiveUserInterfaceLayoutDirection == .rightToLeft ? .left : .right
 
     addSubview(removeButton)
     removeButton.translatesAutoresizingMaskIntoConstraints = false
@@ -174,6 +188,19 @@ extension CompositionView {
 
     viewModel.$text.map(\.isEmpty)
       .sink { [weak self] in self?.textViewPlaceholder.isHiddenStackViewSafe = !$0 }
+      .store(in: &cancellables)
+
+    viewModel.$remainingCharacters
+      .sink { [weak self] remainingCharacters in
+        guard let self = self else { return }
+
+        self.charactersLabel.text = String(remainingCharacters)
+        self.charactersLabel.textColor = remainingCharacters < 0 ? .systemRed : .secondaryLabel
+        self.charactersLabel.accessibilityLabel = String.localizedStringWithFormat(
+          NSLocalizedString("compose.characters-remaining-accessibility-label-%ld", comment: ""),
+          remainingCharacters
+        )
+      }
       .store(in: &cancellables)
 
     viewModel.$displayContentWarning

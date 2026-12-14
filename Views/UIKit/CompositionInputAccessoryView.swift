@@ -14,7 +14,6 @@ final class CompositionInputAccessoryView: UIView {
   private let viewModel: CompositionViewModel
   private let parentViewModel: ComposeStatusViewModel
   private let toolbar = UIToolbar()
-  private let charactersBarItem = UIBarButtonItem()
   private let autocompleteCollectionView = UICollectionView(
     frame: .zero,
     collectionViewLayout: CompositionInputAccessoryView.autocompleteLayout()
@@ -77,6 +76,20 @@ extension CompositionInputAccessoryView {
       return .defaultSpacing
     } else {
       return 0
+    }
+  }
+
+  /// Before iOS 26, separate toolbar buttons with fixed spaces.
+  /// Since iOS 26 a fixed space splits items into separate Liquid Glass capsules,
+  /// which wastes width and pushes trailing items into the toolbar's overflow menu,
+  /// so leave the items adjacent to share a single background.
+  fileprivate static func spaced(_ items: [UIBarButtonItem]) -> [UIBarButtonItem] {
+    if #available(iOS 26, *) {
+      return items
+    }
+
+    return items.enumerated().flatMap { index, item in
+      index == 0 ? [item] : [UIBarButtonItem.fixedSpace(.defaultSpacing), item]
     }
   }
 
@@ -242,37 +255,21 @@ extension CompositionInputAccessoryView {
         NSLocalizedString("compose.add-button-accessibility-label.post", comment: "")
     }
 
-    let charactersBarItem = UIBarButtonItem()
-
-    charactersBarItem.isEnabled = false
-    // We need this to use a monospaced-digits font so it doesn't wiggle.
-    // See `charactersBarItem.setTitleTextAttributes` calls elsewhere;
-    // all text attributes have to be set every time we change any of them.
-
-    var toolbarItems = [
-      attachmentButton,
-      UIBarButtonItem.fixedSpace(.defaultSpacing),
-    ]
+    var leadingItems = [attachmentButton]
     if parentViewModel.canAttachPoll {
-      toolbarItems += [
-        pollButton,
-        UIBarButtonItem.fixedSpace(.defaultSpacing),
-      ]
+      leadingItems.append(pollButton)
     }
-    toolbarItems += [
+    leadingItems += [
       visibilityButton,
-      UIBarButtonItem.fixedSpace(.defaultSpacing),
       contentWarningButton,
-      UIBarButtonItem.fixedSpace(.defaultSpacing),
       languageButton,
-      UIBarButtonItem.fixedSpace(.defaultSpacing),
       emojiButton,
+    ]
+
+    toolbar.items = Self.spaced(leadingItems) + [
       UIBarButtonItem.flexibleSpace(),
-      charactersBarItem,
-      UIBarButtonItem.fixedSpace(.defaultSpacing),
       addButton,
     ]
-    toolbar.items = toolbarItems
 
     viewModel.$canAddAttachment
       .sink { attachmentButton.isEnabled = $0 }
@@ -281,23 +278,6 @@ extension CompositionInputAccessoryView {
     viewModel.$attachmentViewModels
       .combineLatest(viewModel.$attachmentUploadViewModels)
       .sink { pollButton.isEnabled = $0.isEmpty && $1.isEmpty }
-      .store(in: &cancellables)
-
-    viewModel.$remainingCharacters
-      .sink {
-        charactersBarItem.title = String($0)
-        charactersBarItem.setTitleTextAttributes(
-          [
-            .foregroundColor: $0 < 0 ? UIColor.systemRed : UIColor.label,
-            .font: UIFont.monospacedDigitSystemFont(ofSize: UIFont.labelFontSize, weight: .regular),
-          ],
-          for: .disabled
-        )
-        charactersBarItem.accessibilityHint = String.localizedStringWithFormat(
-          NSLocalizedString("compose.characters-remaining-accessibility-label-%ld", comment: ""),
-          $0
-        )
-      }
       .store(in: &cancellables)
 
     viewModel.$isPostable
@@ -337,19 +317,6 @@ extension CompositionInputAccessoryView {
         visibilityButton.menu = self?.visibilityMenu()
       })
       .store(in: &cancellables)
-  }
-}
-
-extension CompositionInputAccessoryView {
-  override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-    super.traitCollectionDidChange(previousTraitCollection)
-    charactersBarItem.setTitleTextAttributes(
-      [
-        .foregroundColor: viewModel.remainingCharacters < 0 ? UIColor.systemRed : UIColor.label,
-        .font: UIFont.monospacedDigitSystemFont(ofSize: UIFont.labelFontSize, weight: .regular),
-      ],
-      for: .disabled
-    )
   }
 }
 
