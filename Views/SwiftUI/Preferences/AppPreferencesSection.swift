@@ -189,6 +189,14 @@ struct AppPreferencesSection: View {
             Text(option.localizedStringKey).tag(option)
           }
         }
+        Picker(
+          "preferences.full-screen-scroll-direction",
+          selection: $identityContext.appPreferences.fullScreenScrollDirection
+        ) {
+          ForEach(AppPreferences.FullScreenScrollDirection.allCases) { option in
+            Text(option.localizedStringKey).tag(option)
+          }
+        }
       }
     }
     Section(header: Text("preferences.app.advanced")) {

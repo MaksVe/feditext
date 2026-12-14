@@ -71,6 +71,16 @@ extension AppPreferences {
     public var id: String { rawValue }
   }
 
+  /// Scroll direction that hides the navigation and tab bars on timelines.
+  /// Scrolling the opposite way brings them back.
+  public enum FullScreenScrollDirection: String, CaseIterable, Identifiable {
+    case off
+    case down
+    case up
+
+    public var id: String { rawValue }
+  }
+
   public var colorScheme: ColorScheme {
     get {
       if let rawValue = self[.colorScheme] as String?,
@@ -301,6 +311,19 @@ extension AppPreferences {
     get { self[.useToasts] ?? true }
     set { self[.useToasts] = newValue }
   }
+
+  public var fullScreenScrollDirection: FullScreenScrollDirection {
+    get {
+      if let rawValue = self[.fullScreenScrollDirection] as String?,
+        let value = FullScreenScrollDirection(rawValue: rawValue)
+      {
+        return value
+      }
+
+      return .off
+    }
+    set { self[.fullScreenScrollDirection] = newValue.rawValue }
+  }
 }
 
 extension AppPreferences {
@@ -334,6 +357,7 @@ extension AppPreferences {
     case visibilityIconColors
     case postingLanguages
     case useToasts
+    case fullScreenScrollDirection
   }
 
   fileprivate subscript<T>(index: Item) -> T? {

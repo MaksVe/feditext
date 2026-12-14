@@ -115,6 +115,19 @@ extension AppPreferences.PositionBehavior {
   }
 }
 
+extension AppPreferences.FullScreenScrollDirection {
+  var localizedStringKey: LocalizedStringKey {
+    switch self {
+    case .off:
+      return "preferences.full-screen-scroll-direction.off"
+    case .down:
+      return "preferences.full-screen-scroll-direction.down"
+    case .up:
+      return "preferences.full-screen-scroll-direction.up"
+    }
+  }
+}
+
 #if DEBUG
   import PreviewViewModels
 

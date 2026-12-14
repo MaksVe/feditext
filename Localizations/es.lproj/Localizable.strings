@@ -372,6 +372,10 @@
 "preferences.notifications-position-on-startup" = "Posición de notificaciones al iniciar";
 "preferences.position.remember-position" = "Recordar posición";
 "preferences.position.newest" = "Cargar más reciente";
+"preferences.full-screen-scroll-direction" = "Ocultar barras al desplazarse";
+"preferences.full-screen-scroll-direction.off" = "Desactivado";
+"preferences.full-screen-scroll-direction.down" = "Hacia abajo";
+"preferences.full-screen-scroll-direction.up" = "Hacia arriba";
 "preferences.posting-languages" = "Idiomas de publicación";
 "preferences.posting-languages.available" = "Idiomas disponibles";
 "preferences.posting-languages.available.filter" = "Filtrar";

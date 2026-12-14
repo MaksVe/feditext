@@ -375,6 +375,10 @@
 "preferences.notifications-position-on-startup" = "Notifications position on startup";
 "preferences.position.remember-position" = "Remember position";
 "preferences.position.newest" = "Load newest";
+"preferences.full-screen-scroll-direction" = "Hide bars when scrolling";
+"preferences.full-screen-scroll-direction.off" = "Off";
+"preferences.full-screen-scroll-direction.down" = "Down";
+"preferences.full-screen-scroll-direction.up" = "Up";
 "preferences.posting-languages" = "Posting languages";
 "preferences.posting-languages.available" = "Available languages";
 "preferences.posting-languages.available.filter" = "Filter";

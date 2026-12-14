@@ -28,6 +28,10 @@ class TableViewController: UITableViewController {
   private var isPastInitialAppearance = false
   private let insetBottom: Bool
   private weak var parentNavigationController: UINavigationController?
+  /// Called on every scroll so a container (e.g. `TimelinesViewController`) can react to scrolling.
+  var scrollObserver: ((UIScrollView) -> Void)?
+  /// Called when the user scrolls to top by tapping the status bar.
+  var scrolledToTopObserver: (() -> Void)?
 
   private lazy var dataSource: TableViewDataSource = {
     .init(tableView: tableView, viewModel: viewModel)
@@ -124,6 +128,8 @@ class TableViewController: UITableViewController {
   }
 
   override func scrollViewDidScroll(_ scrollView: UIScrollView) {
+    scrollObserver?(scrollView)
+
     guard scrollView.isDragging else { return }
 
     let up = scrollView.panGestureRecognizer.translation(in: scrollView.superview).y > 0
@@ -131,6 +137,10 @@ class TableViewController: UITableViewController {
     for loadMoreView in visibleLoadMoreViews {
       loadMoreView.directionChanged(up: up)
     }
+  }
+
+  override func scrollViewDidScrollToTop(_ scrollView: UIScrollView) {
+    scrolledToTopObserver?()
   }
 
   override func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {

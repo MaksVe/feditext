@@ -93,6 +93,39 @@ final class MainNavigationViewController: UITabBarController {
     }
 }
 
+// MARK: - Full screen mode
+
+extension MainNavigationViewController {
+  /// Hides or shows the tab bar and the new status button for full screen timeline scrolling.
+  func setBarsHidden(_ hidden: Bool, animated: Bool) {
+    let identity = viewModel.identityContext.identity
+    // The tab bar is never shown for unauthenticated or pending identities.
+    if identity.authenticated && !identity.pending {
+      if #available(iOS 18.0, *) {
+        setTabBarHidden(hidden, animated: animated)
+      } else {
+        if !hidden {
+          tabBar.isHidden = false
+        }
+        UIView.animate(withDuration: animated ? Self.barsAnimationDuration : 0) {
+          self.tabBar.alpha = hidden ? 0 : 1
+        } completion: { _ in
+          if hidden && self.tabBar.alpha == 0 {
+            self.tabBar.isHidden = true
+          }
+        }
+      }
+    }
+
+    if let newStatusButtonView = newStatusButtonView {
+      newStatusButtonView.isUserInteractionEnabled = !hidden
+      UIView.animate(withDuration: animated ? Self.barsAnimationDuration : 0) {
+        newStatusButtonView.alpha = hidden ? 0 : 1
+      }
+    }
+  }
+}
+
 extension MainNavigationViewController: UITabBarControllerDelegate {
   func tabBarController(
     _ tabBarController: UITabBarController,
@@ -137,8 +170,12 @@ extension MainNavigationViewController {
   fileprivate static let secondaryNavigationViewTag = UUID().hashValue
   fileprivate static let composeStatusViewTag = UUID().hashValue
   fileprivate static let refreshFromBackgroundDebounceInterval: TimeInterval = 30
+  fileprivate static let barsAnimationDuration: TimeInterval = 0.25
 
   fileprivate func setupViewControllers(pending: Bool) {
+    // Restore any bars hidden by full screen mode before rebuilding the tabs.
+    setBarsHidden(false, animated: false)
+
     var controllers: [UIViewController] = [
       TimelinesViewController(
         viewModel: viewModel,
