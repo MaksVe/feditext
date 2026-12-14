@@ -148,8 +148,9 @@
 "compose.content-warning-button.add" = "Add content warning";
 "compose.content-warning-button.remove" = "Remove content warning";
 "compose.emoji-button" = "Emoji picker";
-"compose.language-button.accessibility-label-%@" = "Language: %@";
 "compose.language-button.accessibility-label-not-selected" = "Language not selected";
+"compose.language-menu" = "Language";
+"compose.more-button.accessibility-label" = "More options";
 "compose.mark-media-sensitive" = "Mark media as sensitive";
 "compose.photo-library" = "Photo Library";
 "compose.poll.accessibility.multiple-choices-allowed" = "Multiple choices allowed";
@@ -169,6 +170,7 @@
 "emoji.default-skin-tone" = "Default skin tone";
 "emoji.default-skin-tone-button.accessibility-label" = "Select default skin tone";
 "emoji.frequently-used" = "Frequently used";
+"emoji.keyboard-button.accessibility-label" = "Show keyboard";
 "emoji.search" = "Search Emoji";
 "emoji.system-group.smileys-and-emotion" = "Smileys & Emotion";
 "emoji.system-group.people-and-body" = "People & Body";
@@ -478,7 +480,6 @@
 "status.accessibility.view-reblogger-profile" = "View booster's profile";
 "status.accessibility.part-of-a-thread" = "Part of a thread";
 "status.bookmark" = "Bookmark";
-"status.content-warning-abbreviation" = "CW";
 "status.content-warning.accessibility" = "Content warning";
 "status.delete" = "Delete";
 "status.delete.confirm.post" = "Are you sure you want to delete this post?";

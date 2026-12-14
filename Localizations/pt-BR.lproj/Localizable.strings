@@ -309,7 +309,6 @@
 "status.accessibility.view-reblogger-profile" = "Ver perfil do autor do boost";
 "status.accessibility.part-of-a-thread" = "Parte de um tópico";
 "status.bookmark" = "Marcador";
-"status.content-warning-abbreviation" = "AC";
 "status.content-warning.accessibility" = "Alerta de conteúdo";
 "status.delete" = "Apagar";
 "status.delete.confirm.post" = "Você tem certeza de que quer apagar esse post?";

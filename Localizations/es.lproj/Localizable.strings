@@ -148,8 +148,9 @@
 "compose.content-warning-button.add" = "Añadir advertencia de contenido";
 "compose.content-warning-button.remove" = "Eliminar advertencia de contenido";
 "compose.emoji-button" = "Selector de emojis";
-"compose.language-button.accessibility-label-%@" = "Idioma: %@";
 "compose.language-button.accessibility-label-not-selected" = "Idioma no seleccionado";
+"compose.language-menu" = "Idioma";
+"compose.more-button.accessibility-label" = "Más opciones";
 "compose.mark-media-sensitive" = "Marcar medios como sensibles";
 "compose.photo-library" = "Biblioteca de fotos";
 "compose.poll.accessibility.multiple-choices-allowed" = "Se permiten múltiples opciones";
@@ -169,6 +170,7 @@
 "emoji.default-skin-tone" = "Tono de piel predeterminado";
 "emoji.default-skin-tone-button.accessibility-label" = "Seleccionar tono de piel predeterminado";
 "emoji.frequently-used" = "Usados frecuentemente";
+"emoji.keyboard-button.accessibility-label" = "Mostrar teclado";
 "emoji.search" = "Buscar Emoji";
 "emoji.system-group.smileys-and-emotion" = "Emoticonos y Emociones";
 "emoji.system-group.people-and-body" = "Personas y Cuerpo";
@@ -475,7 +477,6 @@
 "status.accessibility.view-reblogger-profile" = "Ver perfil del que impulsó";
 "status.accessibility.part-of-a-thread" = "Parte de un hilo";
 "status.bookmark" = "Guardar";
-"status.content-warning-abbreviation" = "AC";
 "status.content-warning.accessibility" = "Advertencia de contenido";
 "status.delete" = "Eliminar";
 "status.delete.confirm.post" = "¿Estás seguro de que quieres eliminar esta publicación?";

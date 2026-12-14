@@ -306,7 +306,6 @@
 "status.accessibility.view-reblogger-profile" = "Перегляд профілю просунутого";
 "status.accessibility.part-of-a-thread" = "Частина обговорення";
 "status.bookmark" = "В закладки";
-"status.content-warning-abbreviation" = "ПВ";
 "status.content-warning.accessibility" = "Попередження про вміст";
 "status.delete" = "Видалити";
 "status.delete.confirm.post" = "Ви впевнені, що хочете видалити цей допис?";

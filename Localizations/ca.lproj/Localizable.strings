@@ -309,7 +309,6 @@
 "status.accessibility.view-reblogger-profile" = "Veure el perfil de qui ha impulsat";
 "status.accessibility.part-of-a-thread" = "Part d’un fil";
 "status.bookmark" = "Marcador";
-"status.content-warning-abbreviation" = "CW";
 "status.content-warning.accessibility" = "Advertència de Contingut";
 "status.delete" = "Suprimir";
 "status.delete.confirm.post" = "Esteu segur que voleu suprimir aquesta publicació?";

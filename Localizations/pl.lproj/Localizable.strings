@@ -312,7 +312,6 @@
 "status.accessibility.view-reblogger-profile" = "Wyświetl profil podbijającego";
 "status.accessibility.part-of-a-thread" = "Część wątku";
 "status.bookmark" = "Zakładka";
-"status.content-warning-abbreviation" = "OZ";
 "status.content-warning.accessibility" = "Ostrzeżenie o zawartości";
 "status.delete" = "Usuń";
 "status.delete.confirm.post" = "Na pewno usunąć ten post?";

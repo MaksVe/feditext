@@ -309,7 +309,6 @@
 "status.accessibility.view-reblogger-profile" = "查看转发者的个人资料";
 "status.accessibility.part-of-a-thread" = "对话的一部分";
 "status.bookmark" = "书签";
-"status.content-warning-abbreviation" = "CW";
 "status.content-warning.accessibility" = "内容预警";
 "status.delete" = "删除";
 "status.delete.confirm.post" = "确定要删除此帖子？";

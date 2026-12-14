@@ -306,7 +306,6 @@
 "status.accessibility.view-reblogger-profile" = "查看轉發者的個人檔案";
 "status.accessibility.part-of-a-thread" = "討論串的一部分";
 "status.bookmark" = "書籤";
-"status.content-warning-abbreviation" = "CW";
 "status.content-warning.accessibility" = "內容警告";
 "status.delete" = "刪除";
 "status.delete.confirm.post" = "你確定要刪除這篇帖文嗎？";

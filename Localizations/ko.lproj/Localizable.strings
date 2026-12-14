@@ -309,7 +309,6 @@
 "status.accessibility.view-reblogger-profile" = "부스트 한 사람의 프로필 보기";
 "status.accessibility.part-of-a-thread" = "스레드의 일부";
 "status.bookmark" = "북마크";
-"status.content-warning-abbreviation" = "CW";
 "status.content-warning.accessibility" = "콘텐츠 경고";
 "status.delete" = "삭제";
 "status.delete.confirm.post" = "이 게시글을 삭제할까요?";

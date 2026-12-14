@@ -309,7 +309,6 @@
 "status.accessibility.view-reblogger-profile" = "Voir le profil de la personne ayant partagé";
 "status.accessibility.part-of-a-thread" = "Partie d'un fil de discussion";
 "status.bookmark" = "Ajouter un marque-page";
-"status.content-warning-abbreviation" = "CW";
 "status.content-warning.accessibility" = "Avertissement de contenu";
 "status.delete" = "Supprimer";
 "status.delete.confirm.post" = "Êtes-vous sûr·e de vouloir effacer cette publication ?";

@@ -79,18 +79,26 @@ extension CompositionInputAccessoryView {
     }
   }
 
-  /// Before iOS 26, separate toolbar buttons with fixed spaces.
-  /// Since iOS 26 a fixed space splits items into separate Liquid Glass capsules,
-  /// which wastes width and pushes trailing items into the toolbar's overflow menu,
-  /// so leave the items adjacent to share a single background.
-  fileprivate static func spaced(_ items: [UIBarButtonItem]) -> [UIBarButtonItem] {
-    if #available(iOS 26, *) {
-      return items
-    }
+  /// A borderless button styled like a plain bar button item, for use inside the custom-view bar item.
+  ///
+  /// The compose options are plain buttons in a single custom-view bar item rather than separate bar button items,
+  /// so that since iOS 26 they reliably share one Liquid Glass capsule:
+  /// the toolbar otherwise splits some items into capsules of their own regardless of grouping hints,
+  /// and the extra width pushes other items into the toolbar's overflow menu.
+  fileprivate static func toolbarButton(systemImageName: String) -> UIButton {
+    var configuration = UIButton.Configuration.plain()
 
-    return items.enumerated().flatMap { index, item in
-      index == 0 ? [item] : [UIBarButtonItem.fixedSpace(.defaultSpacing), item]
-    }
+    configuration.baseForegroundColor = .label
+    configuration.image = UIImage(systemName: systemImageName)
+    configuration.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(textStyle: .body, scale: .large)
+    configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
+
+    let button = UIButton(configuration: configuration)
+
+    button.heightAnchor.constraint(equalToConstant: .minimumButtonDimension).isActive = true
+    button.widthAnchor.constraint(greaterThanOrEqualToConstant: .minimumButtonDimension).isActive = true
+
+    return button
   }
 
   /// This constraint is applied by iOS when this view is set as an input accessory view, and controls its total height.
@@ -167,79 +175,95 @@ extension CompositionInputAccessoryView {
       )
     #endif
 
-    let attachmentButton = UIBarButtonItem(
-      image: UIImage(systemName: "paperclip"),
-      menu: UIMenu(children: attachmentActions)
-    )
+    let attachmentButton = Self.toolbarButton(systemImageName: "paperclip")
 
+    attachmentButton.menu = UIMenu(children: attachmentActions)
+    attachmentButton.showsMenuAsPrimaryAction = true
     attachmentButton.accessibilityLabel =
       NSLocalizedString("compose.attachments-button.accessibility-label", comment: "")
 
-    let pollButton = UIBarButtonItem(
-      image: UIImage(systemName: "chart.bar.xaxis"),
-      primaryAction: UIAction { [weak self] _ in self?.viewModel.displayPoll.toggle() }
-    )
+    let pollButton = Self.toolbarButton(systemImageName: "chart.bar.xaxis")
 
+    pollButton.addAction(
+      UIAction { [weak self] _ in self?.viewModel.displayPoll.toggle() },
+      for: .primaryActionTriggered
+    )
     pollButton.accessibilityLabel = NSLocalizedString("compose.poll-button.accessibility-label", comment: "")
 
-    let visibilityButton = UIBarButtonItem(
-      image: UIImage(systemName: parentViewModel.visibility.systemImageName),
-      menu: visibilityMenu()
-    )
+    let visibilityButton = Self.toolbarButton(systemImageName: parentViewModel.visibility.systemImageName)
+
+    // Build the menu each time it opens: rebuilding it from `@Published` sinks would read
+    // the view model's properties in `willSet`, before they change, so the checkmarks lagged one choice behind.
+    visibilityButton.menu = UIMenu(children: [
+      UIDeferredMenuElement.uncached { [weak self] completion in
+        completion(self?.visibilityMenu().children ?? [])
+      }
+    ])
+    visibilityButton.showsMenuAsPrimaryAction = true
     visibilityButton.isEnabled = parentViewModel.canChangeVisibility
 
-    let contentWarningButton = UIBarButtonItem(
-      title: NSLocalizedString("status.content-warning-abbreviation", comment: ""),
-      primaryAction: UIAction { [weak self] _ in self?.viewModel.displayContentWarning.toggle() }
+    let contentWarningButton = Self.toolbarButton(systemImageName: "exclamationmark.triangle")
+
+    contentWarningButton.addAction(
+      UIAction { [weak self] _ in self?.viewModel.displayContentWarning.toggle() },
+      for: .primaryActionTriggered
     )
+    contentWarningButton.accessibilityLabel =
+      NSLocalizedString("status.content-warning.accessibility", comment: "")
 
     viewModel.$displayContentWarning
       .sink {
+        // A filled icon shows that the content warning is on.
         if $0 {
+          contentWarningButton.configuration?.image = UIImage(systemName: "exclamationmark.triangle.fill")
           contentWarningButton.accessibilityHint =
             NSLocalizedString("compose.content-warning-button.remove", comment: "")
         } else {
+          contentWarningButton.configuration?.image = UIImage(systemName: "exclamationmark.triangle")
           contentWarningButton.accessibilityHint =
             NSLocalizedString("compose.content-warning-button.add", comment: "")
         }
       }
       .store(in: &cancellables)
 
-    let languageButton = UIBarButtonItem(
-      menu: languageMenu(selectedTag: parentViewModel.defaultLanguageTag)
-    )
+    // Less frequently used options, such as the post language.
+    let moreButton = Self.toolbarButton(systemImageName: "slider.horizontal.3")
+
+    moreButton.showsMenuAsPrimaryAction = true
+    moreButton.accessibilityLabel = NSLocalizedString("compose.more-button.accessibility-label", comment: "")
 
     viewModel.$language
-      .sink {
-        // Show the selected language's tag, or a generic language icon if there isn't one.
-        if let tag = $0 {
-          languageButton.image = nil
-          languageButton.title = tag
-          languageButton.accessibilityLabel = nil
-          languageButton.accessibilityHint = String.localizedStringWithFormat(
-            NSLocalizedString("compose.language-button.accessibility-label-%@", comment: ""),
-            PrefsLanguage(tag: tag).localized
-          )
-        } else {
-          languageButton.title = nil
-          languageButton.image = UIImage(systemName: "translate")
-          languageButton.accessibilityLabel =
-            NSLocalizedString("compose.language-button.accessibility-label-not-selected", comment: "")
-          languageButton.accessibilityHint = nil
-        }
-      }
+      .sink { [weak self] in moreButton.menu = self?.moreMenu(selectedTag: $0) }
       .store(in: &cancellables)
 
-    let emojiButton = UIBarButtonItem(
-      image: UIImage(systemName: "face.smiling"),
-      primaryAction: UIAction { [weak self] _ in
+    let emojiButton = Self.toolbarButton(systemImageName: "face.smiling")
+
+    emojiButton.addAction(
+      UIAction { [weak self] _ in
         guard let self = self else { return }
 
         self.parentViewModel.presentEmojiPicker(tag: self.tagForInputView)
-      }
+      },
+      for: .primaryActionTriggered
     )
-
     emojiButton.accessibilityLabel = NSLocalizedString("compose.emoji-button", comment: "")
+
+    var optionButtons = [attachmentButton]
+    if parentViewModel.canAttachPoll {
+      optionButtons.append(pollButton)
+    }
+    optionButtons += [visibilityButton, contentWarningButton, emojiButton, moreButton]
+
+    let optionsStackView = UIStackView(arrangedSubviews: optionButtons)
+
+    optionsStackView.axis = .horizontal
+    optionsStackView.alignment = .center
+    if #unavailable(iOS 26) {
+      // Without a shared Liquid Glass capsule, keep the buttons visually separate.
+      optionsStackView.spacing = .defaultSpacing
+    }
+
+    let optionsItem = UIBarButtonItem(customView: optionsStackView)
 
     let addButton = UIBarButtonItem(
       image: UIImage(systemName: "plus.circle.fill"),
@@ -259,18 +283,8 @@ extension CompositionInputAccessoryView {
         NSLocalizedString("compose.add-button-accessibility-label.post", comment: "")
     }
 
-    var leadingItems = [attachmentButton]
-    if parentViewModel.canAttachPoll {
-      leadingItems.append(pollButton)
-    }
-    leadingItems += [
-      visibilityButton,
-      contentWarningButton,
-      languageButton,
-      emojiButton,
-    ]
-
-    toolbar.items = Self.spaced(leadingItems) + [
+    toolbar.items = [
+      optionsItem,
       UIBarButtonItem.flexibleSpace(),
       addButton,
     ]
@@ -300,26 +314,13 @@ extension CompositionInputAccessoryView {
       .store(in: &cancellables)
 
     parentViewModel.$visibility
-      .sink { [weak self] in
-        visibilityButton.image = UIImage(systemName: $0.systemImageName)
-        visibilityButton.menu = self?.visibilityMenu()
+      .sink {
+        visibilityButton.configuration?.image = UIImage(systemName: $0.systemImageName)
         visibilityButton.accessibilityLabel = String.localizedStringWithFormat(
           NSLocalizedString("compose.visibility-button.accessibility-label-%@", comment: ""),
           $0.title ?? ""
         )
       }
-      .store(in: &cancellables)
-
-    // Update the visibility menu when interaction options change.
-    parentViewModel.$federated
-      .combineLatest(
-        parentViewModel.$boostable,
-        parentViewModel.$replyable,
-        parentViewModel.$likeable
-      )
-      .sink(receiveValue: { [weak self] _ in
-        visibilityButton.menu = self?.visibilityMenu()
-      })
       .store(in: &cancellables)
   }
 }
@@ -509,8 +510,18 @@ extension CompositionInputAccessoryView {
     return UIMenu(children: groups.reversed())
   }
 
+  /// Menu for less frequently used compose options.
+  fileprivate func moreMenu(selectedTag: PrefsLanguage.Tag?) -> UIMenu {
+    UIMenu(children: [languageMenu(selectedTag: selectedTag)])
+  }
+
+  /// Language submenu, showing the selected language (if any) as its subtitle.
   fileprivate func languageMenu(selectedTag: PrefsLanguage.Tag?) -> UIMenu {
     UIMenu(
+      title: NSLocalizedString("compose.language-menu", comment: ""),
+      subtitle: selectedTag.map { PrefsLanguage(tag: $0).localized }
+        ?? NSLocalizedString("compose.language-button.accessibility-label-not-selected", comment: ""),
+      image: UIImage(systemName: "translate"),
       children: parentViewModel.postingLanguages.reversed()
         .map { prefsLanguage in
           UIAction(

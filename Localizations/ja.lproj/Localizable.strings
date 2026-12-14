@@ -309,7 +309,6 @@
 "status.accessibility.view-reblogger-profile" = "フーストした人のプロフィールを見る";
 "status.accessibility.part-of-a-thread" = "スレッドの一部";
 "status.bookmark" = "ブックマーク";
-"status.content-warning-abbreviation" = "CW";
 "status.content-warning.accessibility" = "コンテンツの警告";
 "status.delete" = "削除";
 "status.delete.confirm.post" = "この投稿を削除してよろしいですか？";

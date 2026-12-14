@@ -123,6 +123,11 @@ extension AutocompleteDataSource {
       searchViewModel.query = String(query.dropFirst())
       accountSearchViewModel.query = ""
       emojiPickerViewModel.query = ""
+    } else {
+      // No autocomplete query (e.g. it was deleted): clear stale results so the suggestions go away.
+      searchViewModel.query = ""
+      accountSearchViewModel.query = ""
+      emojiPickerViewModel.query = ""
     }
   }
 

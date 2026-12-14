@@ -309,7 +309,6 @@
 "status.accessibility.view-reblogger-profile" = "Просмотр профиля поделившегося";
 "status.accessibility.part-of-a-thread" = "Часть обсуждения";
 "status.bookmark" = "В закладки";
-"status.content-warning-abbreviation" = "CW";
 "status.content-warning.accessibility" = "Деликатное содержимое";
 "status.delete" = "Удалить";
 "status.delete.confirm.post" = "Вы уверены, что хотите удалить этот пост?";
